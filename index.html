@@ -93,6 +93,57 @@ h1,h2,h3{text-wrap:balance}
   .hero::after{background:linear-gradient(0deg,rgba(13,15,13,.97) 10%,rgba(13,15,13,.55) 60%,rgba(13,15,13,.35))}
 }
 
+
+/* Portada enmarcada */
+.hero-marco{padding:12px clamp(10px,1.4vw,18px) 0}
+.hero{border-radius:clamp(22px,2.4vw,32px);border:1px solid var(--linea)}
+.vertical{position:absolute;z-index:3;left:clamp(14px,1.6vw,26px);top:50%;transform:translateY(-50%) rotate(180deg);writing-mode:vertical-rl;font-family:var(--f-cond);font-size:clamp(20px,2vw,28px);letter-spacing:.06em;color:rgba(243,241,235,.75);display:flex;gap:14px;align-items:center}
+.vertical small{font-family:var(--f-texto);font-size:11px;letter-spacing:.3em;color:var(--verde)}
+.hero .wrap{padding-left:max(var(--gut),clamp(64px,7vw,104px))}
+@media (max-width:820px){.vertical{display:none}.hero .wrap{padding-left:var(--gut)}}
+.slides{will-change:transform;top:-30vh}
+
+/* Aparición al hacer scroll */
+html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+html.js .rv.in{opacity:1;transform:none}
+
+/* Brillo discreto */
+.btn-verde{box-shadow:0 0 0 0 rgba(69,193,67,0)}
+.btn-verde:hover{box-shadow:0 0 0 6px rgba(69,193,67,.14),0 12px 32px rgba(69,193,67,.35)}
+.card:hover{box-shadow:0 0 0 1px var(--verde),0 18px 50px rgba(69,193,67,.16)}
+.res{background:radial-gradient(120% 70% at 100% 0%,rgba(69,193,67,.16),transparent 60%),var(--carbon)}
+
+/* Casa nivel por nivel (isométrico que se separa) */
+.niveles{height:260vh;position:relative}
+.niv-in{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center;max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+.niv-txt{display:grid;gap:16px}
+.niv-txt .cond{font-size:clamp(40px,6vw,72px)}
+.niv-txt .lead{color:var(--concreto);max-width:44ch}
+.niv-lista{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+.niv-lista li{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--linea);border-radius:14px;background:var(--carbon-2);transition:border-color .3s,background .3s,opacity .3s;opacity:.55}
+.niv-lista li b{font-family:var(--f-cond);font-weight:400;font-size:24px;color:var(--concreto);line-height:1}
+.niv-lista li span{font-size:15px;color:var(--hueso)}
+.niv-lista li span small{display:block;font-size:13px;color:var(--concreto)}
+.niv-lista li.on{opacity:1;border-color:var(--verde);background:var(--carbon-3)}
+.niv-lista li.on b{color:var(--verde)}
+.pila{position:relative;width:min(100%,62vh);aspect-ratio:960/1380;max-width:100%;justify-self:center}
+.pila img{position:absolute;left:0;top:13%;width:100%;height:87%;object-fit:contain;will-change:transform}
+.pila .pie-pila{position:absolute;left:0;right:0;bottom:-4px;text-align:center;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--concreto)}
+@media (max-width:820px){
+  .niveles{height:230vh}
+  .niv-in{grid-template-columns:1fr;align-content:center;gap:10px;padding-block:10px}
+  .niv-txt{gap:8px}
+  .niv-txt .lead{display:none}
+  .niv-txt .cond{font-size:clamp(34px,10vw,46px)}
+  .niv-lista{grid-template-columns:repeat(3,1fr);gap:6px}
+  .niv-lista li{grid-template-columns:1fr;gap:2px;padding:8px 10px;text-align:left}
+  .niv-lista li b{font-size:18px}
+  .niv-lista li span{font-size:13px}
+  .niv-lista li span small{display:none}
+  .pila{width:min(100%,46vh)}
+}
+@media (prefers-reduced-motion:reduce){.niveles{height:auto}.niv-in{position:static;height:auto;padding-block:64px}html.js .rv{opacity:1;transform:none}}
+
 /* Cinta */
 .cinta{border-block:1px solid var(--linea);background:var(--carbon-2);overflow:hidden;white-space:nowrap}
 .cinta-track{display:inline-flex;animation:cinta 40s linear infinite}
@@ -313,8 +364,10 @@ dialog.exp::backdrop{background:rgba(5,6,5,.85);backdrop-filter:blur(4px)}
 
 <main id="inicio">
 
+<div class="hero-marco">
 <section class="hero" aria-label="Presentación">
   <div class="slides" id="slides"></div>
+  <p class="vertical" aria-hidden="true">AGUILARQ <small>STUDIO · PUEBLA</small></p>
   <div class="wrap">
     <p class="eyebrow">Interiorismo · Proyecto ejecutivo</p>
     <h1>
@@ -336,19 +389,20 @@ dialog.exp::backdrop{background:rgba(5,6,5,.85);backdrop-filter:blur(4px)}
     </div>
   </div>
 </section>
+</div>
 
 <div class="cinta" aria-hidden="true"><div class="cinta-track" id="cinta"></div></div>
 
 <!-- COTIZADOR -->
 <section class="sec claro" id="cotiza">
   <div class="wrap">
-    <div class="head">
+    <div class="head rv">
       <p class="eyebrow">Cotizador AGUILARQ</p>
       <h2 class="cond">Cotiza en 3 pasos</h2>
       <p class="lead">Elige lo que necesitas y el tamaño. Te enviamos tu precio por WhatsApp.</p>
     </div>
     <div class="cot">
-      <form class="pasos-cot" id="cot" novalidate>
+      <form class="pasos-cot rv" id="cot" novalidate>
         <fieldset class="paso-c">
           <legend><i>1</i>¿Qué necesitas?</legend>
           <div class="servs" id="servs"></div>
@@ -375,7 +429,7 @@ dialog.exp::backdrop{background:rgba(5,6,5,.85);backdrop-filter:blur(4px)}
         </div>
       </form>
 
-      <aside class="res" id="res" aria-live="polite">
+      <aside class="res rv" id="res" aria-live="polite">
         <p class="k" id="r-serv"></p>
         <div class="precio">
           <p class="lbl">Tu inversión estimada</p>
@@ -400,7 +454,7 @@ dialog.exp::backdrop{background:rgba(5,6,5,.85);backdrop-filter:blur(4px)}
 <!-- PROYECTOS -->
 <section class="sec" id="proyectos">
   <div class="wrap">
-    <div class="head">
+    <div class="head rv">
       <p class="eyebrow">Proyectos resueltos</p>
       <h2 class="cond">Así lo resolvimos</h2>
       <p class="lead">Abre un proyecto y recórrelo paso a paso: el reto, la solución y lo que se entregó.</p>
@@ -411,10 +465,32 @@ dialog.exp::backdrop{background:rgba(5,6,5,.85);backdrop-filter:blur(4px)}
   </div>
 </section>
 
+<!-- NIVEL POR NIVEL -->
+<section class="niveles" id="niveles" aria-label="Tu casa nivel por nivel">
+  <div class="niv-in">
+    <div class="niv-txt">
+      <p class="eyebrow">Proyecto Pimpillos</p>
+      <h2 class="cond">Tu casa, nivel por nivel</h2>
+      <p class="lead">Antes de construir, separamos cada piso para que veas cómo se usa cada espacio y cómo se conecta todo.</p>
+      <ol class="niv-lista" id="niv-lista">
+        <li data-n="0"><b>PB</b><span>Planta baja<small>Cochera, sala, cocina y comedor</small></span></li>
+        <li data-n="1"><b>PA</b><span>Planta alta<small>Recámaras y estancia de TV</small></span></li>
+        <li data-n="2"><b>RG</b><span>Roof garden<small>Terraza con pérgola</small></span></li>
+      </ol>
+    </div>
+    <div class="pila" id="pila">
+      <img src="img/pimp-n1.webp" alt="Planta baja del proyecto Pimpillos en isométrico" data-k="0">
+      <img src="img/pimp-n2.webp" alt="Planta alta del proyecto Pimpillos en isométrico" data-k="1">
+      <img src="img/pimp-n3.webp" alt="Roof garden del proyecto Pimpillos en isométrico" data-k="2">
+      <p class="pie-pila">Desliza para separar los niveles</p>
+    </div>
+  </div>
+</section>
+
 <!-- PROCESO -->
 <section class="sec" id="proceso" style="padding-top:0">
   <div class="wrap">
-    <div class="head">
+    <div class="head rv">
       <p class="eyebrow">Cómo trabajo</p>
       <h2 class="cond">7 pasos, sin sorpresas</h2>
       <p class="lead">Nada se construye hasta que apruebas cómo va a quedar.</p>
@@ -439,7 +515,7 @@ dialog.exp::backdrop{background:rgba(5,6,5,.85);backdrop-filter:blur(4px)}
 <!-- PREGUNTAS -->
 <section class="sec" id="preguntas" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><p class="eyebrow">Preguntas frecuentes</p><h2 class="cond">Lo que más preguntan</h2></div>
+    <div class="head rv"><p class="eyebrow">Preguntas frecuentes</p><h2 class="cond">Lo que más preguntan</h2></div>
     <div class="faq">
       <details><summary>¿Cuánto tarda mi proyecto?</summary><p>Un proyecto arquitectónico, unos 30 días hábiles. Con instalaciones, de 30 a 45. Un ejecutivo completo, de 45 a 60, porque incluye estudio de suelo y estructura. Interiores depende de cuántos espacios sean.</p></details>
       <details><summary>¿Cómo se paga?</summary><p>50% de anticipo para empezar. En proyectos con instalaciones o ejecutivos, 25% al presentar la propuesta y 25% antes de la entrega. Todo queda por escrito.</p></details>
@@ -712,6 +788,33 @@ $("canales").innerHTML = fila("whatsapp", "WhatsApp", CONFIG.telefonoVisible, wa
   CONFIG.redes.map(r => fila(r.red, r.nombre, r.detalle, r.url, "Abrir →")).join("") +
   '<button type="button" class="canal" id="copiar"><span class="izq">' + RIC.correo + "<span><b>Correo</b><small>" + CONFIG.correo + '</small></span></span><span class="fl">Copiar</span></button>';
 $("copiar").onclick = () => { if (navigator.clipboard) navigator.clipboard.writeText(CONFIG.correo).then(() => toast("Correo copiado")).catch(() => toast(CONFIG.correo)); else toast(CONFIG.correo); };
+
+
+/* Aparición al hacer scroll + parallax + niveles */
+const quietoMov = matchMedia("(prefers-reduced-motion: reduce)").matches;
+if (!quietoMov && "IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const extra = [...document.querySelectorAll(".card, .proc li, .porque > div, .faq details, .canal")];
+  extra.forEach((el, i) => { el.classList.add("rv"); el.style.setProperty("--d", (i % 4) * 0.08 + "s"); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+}
+const pilaImgs = [...document.querySelectorAll("#pila img")], nivLis = [...document.querySelectorAll("#niv-lista li")], niv = $("niveles");
+let ticking = false;
+function alScroll(){
+  ticking = false;
+  const y = scrollY;
+  if (y < innerHeight * 1.2) slides.style.transform = "translateY(" + (y * 0.25) + "px)";
+  const r = niv.getBoundingClientRect(), total = niv.offsetHeight - innerHeight;
+  let p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 1;
+  if (quietoMov) p = 1;
+  const e = 1 - Math.pow(1 - p, 3);
+  pilaImgs.forEach((im, k) => { im.style.transform = "translateY(" + (-e * k * 7.5) + "%)"; });
+  const act = p < .34 ? 0 : p < .67 ? 1 : 2;
+  nivLis.forEach((li, k) => li.classList.toggle("on", k <= act));
+}
+addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(alScroll); } }, {passive:true});
+addEventListener("resize", alScroll); alScroll();
 
 /* Barra inferior: se oculta cuando el cotizador está a la vista */
 if ("IntersectionObserver" in window) {
