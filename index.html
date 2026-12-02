@@ -1132,7 +1132,7 @@ const SERVICIOS = {
   int:  { nombre:"Interiores", desc:"Sala, cocina, recámaras o negocio", tiempo:"Según espacios", pagos:"50 / 50",
           incl:["Distribución y mobiliario","Materiales, colores y luz","Renders realistas de cada espacio"],
           ic:'<path d="M4 20V10l8-6 8 6v10"/><path d="M8 20v-5h8v5"/>' },
-  fach: { nombre:"Diseño de fachada", desc:"Renovamos la cara de tu casa o negocio", tiempo:"Por confirmar", pagos:"Por confirmar", nuevo:true,
+  fach: { nombre:"Diseño de fachada", desc:"Renovamos la cara de tu casa o negocio", tiempo:"15 a 30 días hábiles", pagos:"60 / 40", etapas:["Anticipo","Contraentrega"], nuevo:true,
           incl:["Propuesta de fachada en 3D","Comparativa antes y después","Materiales, color e iluminación"],
           ic:'<path d="M4 21V7l8-4 8 4v14"/><path d="M4 21h16M9 21v-5h6v5M8 9h2M14 9h2M8 13h2M14 13h2"/>' }
 };
@@ -1482,9 +1482,9 @@ function lineaTiempo(t){
   const lo = n[0] / 60 * 100, hi = (n[1] || n[0]) / 60 * 100;
   s.style.width = lo + "%"; g.style.left = (lo - 2) + "%"; g.style.width = (hi - lo + 2) + "%";
 }
-function pagos(t){
+function pagos(t, etapas){
   const n = (t.match(/\d+/g) || []).map(Number), el = $("r-pbar");
-  el.innerHTML = n.length ? n.map((v, i) => '<div style="--f:' + v + ';--i:' + i + '">' + v + "%<small>" + ["1er pago", "2º pago", "3er pago"][i] + "</small></div>").join("") : '<div class="pend" style="--i:0">Por confirmar</div>';
+  el.innerHTML = n.length ? n.map((v, i) => '<div style="--f:' + v + ';--i:' + i + '">' + v + "%<small>" + (etapas || ["1er pago", "2º pago", "3er pago"])[i] + "</small></div>").join("") : '<div class="pend" style="--i:0">Por confirmar</div>';
 }
 function calc(){
   const k = valor("serv"), s = SERVICIOS[k];
@@ -1517,7 +1517,7 @@ function calc(){
   pon("r-tiempo", s.tiempo); pon("r-pagos", s.pagos);
   $("r-tiempo").classList.toggle("pend", s.tiempo === "Por confirmar"); $("r-pagos").classList.toggle("pend", s.pagos === "Por confirmar");
   if (k !== servPrev) {
-    servPrev = k; lineaTiempo(s.tiempo); pagos(s.pagos);
+    servPrev = k; lineaTiempo(s.tiempo); pagos(s.pagos, s.etapas);
     $("r-incl").innerHTML = s.incl.map((t, i) => '<div class="anim" style="--i:' + i + '">' + t + "</div>").join("");
   }
   const f2 = k + tam; if (f2 !== firma) { if (firma) scramble(); firma = f2; }
