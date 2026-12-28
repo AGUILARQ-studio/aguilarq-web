@@ -640,6 +640,21 @@ input[type=range]{width:100%;accent-color:var(--verde-hondo);height:28px}
 .desliza{display:none;font-size:13px;color:var(--concreto);margin-top:12px}
 @media (max-width:640px){.desliza{display:block}}
 
+/* Franja de recursos */
+.rec{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,56px);align-items:center;background:var(--carbon-2);border:1px solid var(--linea);border-radius:28px;padding:clamp(26px,4vw,48px);overflow:hidden}
+.rec-t{display:grid;gap:14px;justify-items:start}
+.rec .cond{font-size:clamp(38px,5.4vw,64px)}
+.rec .lead{color:var(--concreto);font-size:clamp(16px,1.5vw,18px);max-width:44ch}
+.rec-f{display:flex;padding-right:14px}
+.rec-f img{width:clamp(96px,13vw,158px);height:auto;border-radius:10px;border:1px solid var(--linea);box-shadow:0 18px 36px -14px rgba(0,0,0,.8);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.rec-f img:nth-child(1){transform:rotate(-7deg)}
+.rec-f img:nth-child(2){margin-left:-34px;transform:translateY(-8px);z-index:1}
+.rec-f img:nth-child(3){margin-left:-34px;transform:rotate(7deg)}
+.rec:hover .rec-f img:nth-child(1){transform:translateX(-8px) rotate(-10deg)}
+.rec:hover .rec-f img:nth-child(3){transform:translateX(8px) rotate(10deg)}
+@media (max-width:640px){.rec{grid-template-columns:1fr}.rec-f{order:-1;justify-content:center;padding:12px 0 6px}.rec .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){.rec-f img{transition:none}}
+
 /* Proceso compacto */
 .proc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0;counter-reset:p}
 .proc li{border:1px solid var(--linea);border-radius:16px;padding:16px;background:var(--carbon-2);display:grid;gap:6px;align-content:start;min-width:0}
@@ -878,6 +893,25 @@ input[type=range]{width:100%;accent-color:var(--verde-hondo);height:28px}
         <p class="nota">Sin compromiso. La cotización formal llega por escrito después de revisar tu caso.</p>
         <p class="aviso-s"><b>Aviso de privacidad simplificado.</b> Abdiel Aguilar Sánchez (AGUILARQ Studio), con domicilio en Calle 4 Norte, 9 Poniente, Col. Centro, C.P. 72000, Puebla, Pue., usará tu nombre, teléfono, ciudad y los datos de tu proyecto para cotizar y darte seguimiento. Solo con tu permiso te enviaremos novedades o publicaremos tu proyecto (sin datos que te identifiquen); puedes negarte o limitar el uso en aguilarq.arquitectura@gmail.com. <a href="aviso-de-privacidad.html">Aviso de privacidad integral</a>.</p>
       </aside>
+    </div>
+  </div>
+</section>
+
+<!-- RECURSOS -->
+<section class="sec" id="recursos">
+  <div class="wrap">
+    <div class="rec rv">
+      <div class="rec-t">
+        <p class="eyebrow">Recursos gratis</p>
+        <h2 class="cond">Guías para diseñar y construir</h2>
+        <p class="lead">12 guías en PDF: qué revisar antes de comprar terreno, cómo leer tus planos y más.</p>
+        <a class="btn btn-verde" href="recursos/">Ver recursos gratis</a>
+      </div>
+      <div class="rec-f" aria-hidden="true">
+        <img src="recursos/portadas/leer-planos.webp" alt="" loading="lazy">
+        <img src="recursos/portadas/antes-de-comprar-terreno.webp" alt="" loading="lazy">
+        <img src="recursos/portadas/construir-2027.webp" alt="" loading="lazy">
+      </div>
     </div>
   </div>
 </section>
