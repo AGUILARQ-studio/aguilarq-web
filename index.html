@@ -318,47 +318,6 @@ html.js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.niveles{height:auto}.niv-in{position:static;height:auto;padding-block:64px}html.js .rv{opacity:1;transform:none}}
 
 
-/* ===== PROPUESTA: galería acordeón por servicio ===== */
-.serv-tabs{display:flex;gap:8px;margin-bottom:22px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.serv-tabs::-webkit-scrollbar{display:none}
-.serv-tabs button{flex:none;display:flex;align-items:center;gap:10px;border:1px solid var(--linea);background:transparent;padding:11px 18px;border-radius:999px;cursor:pointer;font-size:14px;font-weight:500;color:var(--texto);transition:background .2s,border-color .2s,color .2s}
-.serv-tabs button span{font-variant-numeric:tabular-nums;opacity:.55;font-size:13px}
-.serv-tabs button[aria-selected="true"]{background:var(--hueso);border-color:var(--hueso);color:var(--tinta)}
-.serv-desc{color:var(--concreto);max-width:60ch;margin:-6px 0 22px;font-size:15px;min-height:1.6em}
-.acord{display:flex;gap:8px;height:min(70vh,620px);min-height:420px}
-.acord-it{position:relative;flex:1 1 0%;min-width:0;border-radius:18px;overflow:hidden;cursor:pointer;background:var(--carbon-2);border:1px solid var(--linea);transition:flex .6s cubic-bezier(.4,0,.2,1),border-color .3s;outline:none}
-.acord-it.on{flex:4.2 1 0%;border-color:rgba(69,193,67,.55)}
-.acord-it:focus-visible{border-color:var(--verde);box-shadow:0 0 0 2px var(--verde)}
-.acord-it img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),opacity .5s}
-.acord-it.on img{transform:scale(1.03)}
-.acord-it .alt{opacity:0}
-.acord-it.ver-antes .alt{opacity:1}
-.acord-it::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(13,15,13,.92) 0%,rgba(13,15,13,.15) 45%,rgba(13,15,13,.05) 70%);pointer-events:none}
-.acord-it:not(.on)::after{background:linear-gradient(0deg,rgba(13,15,13,.85),rgba(13,15,13,.35))}
-.acord-num{position:absolute;top:14px;left:16px;z-index:2;font-family:var(--f-cond);font-size:18px;color:rgba(243,241,235,.8)}
-.acord-v{position:absolute;left:50%;bottom:22px;z-index:2;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font-family:var(--f-cond);font-size:22px;text-transform:uppercase;color:var(--hueso);white-space:nowrap;transition:opacity .3s}
-.acord-it.on .acord-v{opacity:0}
-.acord-info{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(18px,2.4vw,28px);display:grid;gap:6px;opacity:0;transform:translateY(12px);transition:opacity .45s .15s,transform .45s .15s;pointer-events:none}
-.acord-it.on .acord-info{opacity:1;transform:none;pointer-events:auto}
-.acord-info .tag{justify-self:start;margin-bottom:4px}
-.acord-info h3{font-family:var(--f-cond);font-weight:400;font-size:clamp(38px,4vw,56px);text-transform:uppercase;color:var(--hueso);line-height:.92}
-.acord-info .lugar{font-size:13px;color:var(--concreto)}
-.acord-info .gancho{font-family:var(--f-serif);font-style:italic;font-size:clamp(18px,1.8vw,22px);color:var(--hueso);line-height:1.2;max-width:34ch}
-.acord-acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.acord-acc .btn{padding:10px 16px;font-size:14px}
-.btn-antes[aria-pressed="true"]{background:var(--hueso);color:var(--tinta);border-color:var(--hueso)}
-.marca-antes{position:absolute;top:14px;right:14px;z-index:2;opacity:0;transition:opacity .3s}
-.acord-it.ver-antes .marca-antes{opacity:1}
-@media (max-width:820px){
-  .acord{flex-direction:column;height:auto;min-height:0;gap:6px}
-  .acord-it{flex:none;height:76px;transition:height .55s cubic-bezier(.4,0,.2,1),border-color .3s}
-  .acord-it.on{flex:none;height:min(78vh,560px)}
-  .acord-v{writing-mode:horizontal-tb;transform:none;left:56px;right:16px;bottom:auto;top:50%;translate:0 -50%;font-size:24px}
-  .acord-num{top:50%;translate:0 -50%}
-  .acord-it.on .acord-num{top:18px;translate:none}
-  .acord-acc .btn{flex:1 1 auto}
-}
-@media (prefers-reduced-motion:reduce){.acord-it,.acord-it img{transition:none}}
 
 /* ===== PROPUESTA: capa de revisión ===== */
 
@@ -681,52 +640,6 @@ input[type=range]{width:100%;accent-color:var(--verde-hondo);height:28px}
 .desliza{display:none;font-size:13px;color:var(--concreto);margin-top:12px}
 @media (max-width:640px){.desliza{display:block}}
 
-/* Explorador */
-dialog.exp{width:min(1200px,100%);max-width:100%;max-height:100%;height:min(840px,100%);margin:auto;padding:0;border:1px solid var(--linea);border-radius:20px;background:var(--carbon);color:var(--texto);overflow:hidden}
-dialog.exp::backdrop{background:rgba(5,6,5,.85);backdrop-filter:blur(4px)}
-.exp-in{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);height:100%}
-.exp-stage{position:relative;background:#050605;display:grid;grid-template-rows:1fr auto auto;min-height:0}
-.exp-img{position:relative;min-height:0;overflow:hidden}
-.exp-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s}
-.exp-img img.on{opacity:1}
-.exp-nota{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;padding:14px 16px;border-top:1px solid var(--linea);background:var(--carbon)}
-.exp-nota b{font-family:var(--f-cond);font-weight:400;font-size:28px;color:var(--verde);line-height:1}
-.exp-nota p{font-size:14.5px;color:var(--hueso);line-height:1.45}
-.exp-nota p strong{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--concreto);font-weight:600}
-.exp-vistas{display:flex;gap:8px;padding:12px;overflow-x:auto;border-top:1px solid var(--linea);background:var(--carbon);scrollbar-width:thin}
-.exp-vistas button{flex:none;display:grid;grid-template-columns:48px auto;gap:10px;align-items:center;padding:6px 14px 6px 6px;border:1px solid var(--linea);border-radius:12px;background:var(--carbon-2);cursor:pointer;text-align:left;font-size:13px}
-.exp-vistas button img{width:48px;height:38px;object-fit:cover;border-radius:7px}
-.exp-vistas button span b{display:block;font-size:11px;color:var(--concreto);font-weight:500}
-.exp-vistas button[aria-current="true"]{border-color:var(--verde);color:var(--hueso)}
-.exp-vistas button[aria-current="true"] span b{color:var(--verde)}
-.exp-info{overflow-y:auto;padding:clamp(22px,3vw,34px);display:grid;gap:20px;align-content:start;min-width:0}
-.exp-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
-.exp-cerrar{width:42px;height:42px;border-radius:50%;border:1px solid var(--linea);background:var(--carbon-2);cursor:pointer;display:grid;place-items:center;flex:none}
-.exp-cerrar:hover{border-color:var(--verde);color:var(--verde)}
-.exp-info h2{font-family:var(--f-cond);font-weight:400;font-size:clamp(46px,5vw,68px);text-transform:uppercase;color:var(--hueso);line-height:.9}
-.exp-info .lugar{color:var(--concreto);font-size:14px;margin-top:8px}
-.bloque{display:grid;gap:8px}
-.bloque h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--verde);font-weight:600}
-.bloque .frase{font-family:var(--f-serif);font-style:italic;font-size:22px;line-height:1.2;color:var(--hueso)}
-.entregas{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14.5px}
-.entregas li{display:grid;grid-template-columns:18px 1fr;gap:8px}
-.entregas li::before{content:"✓";color:var(--verde);font-weight:700}
-.exp-acc{display:flex;flex-wrap:wrap;gap:10px}
-.exp-nav{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--linea);padding-top:16px;font-size:14px}
-.exp-nav button{background:none;border:0;cursor:pointer;color:var(--concreto);padding:6px 0}
-.exp-nav button:hover{color:var(--verde)}
-@media (max-width:900px){
-  dialog.exp{height:100%;border-radius:0;border:0}
-  .exp-in{display:block;overflow-y:auto;height:100%}
-  .exp-stage{display:block}
-  .exp-img{display:grid}
-  .exp-img img{position:relative;grid-area:1/1;aspect-ratio:4/3.2;height:auto;display:none}
-  .exp-img img.on{display:block}
-  .exp-info{overflow:visible;padding:22px var(--gut) 40px}
-  .exp-cerrar{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));right:12px;z-index:5;background:rgba(13,15,13,.85)}
-  .exp-acc .btn{flex:1 1 100%}
-}
-
 /* Proceso compacto */
 .proc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0;counter-reset:p}
 .proc li{border:1px solid var(--linea);border-radius:16px;padding:16px;background:var(--carbon-2);display:grid;gap:6px;align-content:start;min-width:0}
@@ -803,7 +716,7 @@ dialog.exp::backdrop{background:rgba(5,6,5,.85);backdrop-filter:blur(4px)}
     <a class="logo" href="#inicio" aria-label="AGUILARQ Studio, inicio"><img src="img/logo.webp" alt="AGUILARQ Studio" width="111" height="28"></a>
     <nav class="nav" aria-label="Secciones">
       <a href="#cotiza">Cotiza</a>
-      <a href="#proyectos">Proyectos</a>
+      <a href="proyectos/">Proyectos</a>
       <a href="#proceso">Cómo trabajo</a>
       <a href="recursos/">Recursos</a>
       <a href="#contacto">Contacto</a>
@@ -827,7 +740,7 @@ dialog.exp::backdrop{background:rgba(5,6,5,.85);backdrop-filter:blur(4px)}
     <p class="lead">Ves cómo va a quedar y recibes los planos completos para construir sin improvisar.</p>
     <div class="ctas">
       <a class="btn btn-verde" href="#cotiza">Cotiza en 3 pasos</a>
-      <a class="btn btn-linea" href="#proyectos">Ver proyectos</a>
+      <a class="btn btn-linea" href="proyectos/">Ver proyectos</a>
     </div>
     <div class="hero-pie">
       <div class="cifras">
@@ -969,21 +882,6 @@ dialog.exp::backdrop{background:rgba(5,6,5,.85);backdrop-filter:blur(4px)}
   </div>
 </section>
 
-<!-- PROYECTOS -->
-<section class="sec" id="proyectos">
-  <div class="wrap">
-    <div class="head rv">
-      <p class="eyebrow">Lo que diseñamos</p>
-      <h2 class="cond">Elige un servicio, explora el resultado</h2>
-      <p class="lead" id="acord-lead">Pasa el cursor sobre cada proyecto para verlo en grande. Ábrelo para recorrer la solución completa.</p>
-    </div>
-    <div class="serv-tabs" role="tablist" aria-label="Servicios" id="serv-tabs"></div>
-    <p class="serv-desc" id="serv-desc"></p>
-    <div class="acord" id="acord" role="tabpanel"></div>
-    <p style="margin:26px 0 0;text-align:center"><a class="btn btn-verde" href="proyectos/">Ver catálogo completo</a></p>
-  </div>
-</section>
-
 <!-- NIVEL POR NIVEL -->
 <section class="niveles" id="niveles" aria-label="Tu casa nivel por nivel">
   <div class="niv-in">
@@ -1075,31 +973,6 @@ dialog.exp::backdrop{background:rgba(5,6,5,.85);backdrop-filter:blur(4px)}
   <a class="btn btn-wa js-wa" data-msg="Hola, vi su página web y quiero platicar sobre mi proyecto." href="#contacto" aria-label="Escribir por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#i-wa"/></svg></a>
 </div>
 
-<dialog class="exp" id="exp" aria-labelledby="e-nombre">
-  <div class="exp-in">
-    <div class="exp-stage">
-      <div class="exp-img" id="e-img"></div>
-      <div class="exp-nota" id="e-nota"></div>
-      <div class="exp-vistas" id="e-vistas" aria-label="Recorrer la solución"></div>
-    </div>
-    <div class="exp-info">
-      <div class="exp-top">
-        <span class="tag" id="e-tag"></span>
-        <button class="exp-cerrar" type="button" id="e-cerrar" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-      </div>
-      <div><h2 id="e-nombre"></h2><p class="lugar" id="e-lugar"></p></div>
-      <div class="bloque"><h3>El reto</h3><p class="frase" id="e-reto"></p></div>
-      <div class="bloque"><h3>Lo que propusimos</h3><p id="e-sol"></p></div>
-      <div class="bloque"><h3>Lo que se entregó</h3><ul class="entregas" id="e-ent"></ul></div>
-      <div class="exp-acc">
-        <a class="btn btn-verde btn-sm" href="#cotiza" id="e-cot">Cotizar algo así</a>
-        <a class="btn btn-linea btn-sm" href="proyectos/" id="e-ficha" hidden>Ver ficha completa</a>
-        <a class="btn btn-linea btn-sm" id="e-wa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
-      </div>
-      <div class="exp-nav"><button type="button" id="e-prev"></button><button type="button" id="e-next"></button></div>
-    </div>
-  </div>
-</dialog>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></symbol>
@@ -1144,67 +1017,13 @@ const PRESETS = [80,120,180,250,350];
 const ESPACIOS = ["Sala","Comedor","Cocina","Recámara","Baño","Negocio","Toda la casa"];
 const F_TIPOS = ["Casa","Negocio","Edificio"], F_NIV = ["1 nivel","2 niveles","3 niveles","4 o más"];
 
+/* Portada animada. El catálogo completo está en proyectos/ */
 const PROYECTOS = [
-  { id:"altima", nombre:"Altima", tipo:"arq", lugar:"Proyecto 2026", portada:"altima-p", gancho:"Volúmenes limpios con pérgola en azotea.",
-    vistas:[["altima-p","Perspectiva","Volumen claro con piedra, madera y pérgola metálica en azotea."],["altima-f","Fachada frontal","Composición vertical con acceso y cochera integrados."]] },
-  { id:"elantra", nombre:"Elantra", tipo:"arq", lugar:"Proyecto 2026", portada:"elantra-f", gancho:"Una casa que se descubre desde la calle.",
-    vistas:[["elantra-f","Fachada principal","Barda y acceso pensados como parte de la composición."],["elantra-det","Detalle","Volado con barandal de cristal y vegetación."]] },
-  { id:"montealva", nombre:"Montealva", tipo:"arq", lugar:"Xoxocotla, Veracruz", portada:"monte-terr", gancho:"Una casa escalonada sobre la roca.",
-    vistas:[["monte-terr","Terraza","La casa se adapta a la pendiente con terrazas en cada nivel."],["monte-ext","Exterior","Piedra, aplanado claro y teja que dialogan con el entorno."],["monte-soc","Área social 3D","Sala, cocina y comedor abiertos hacia la terraza."],["monte-rec","Recámaras 3D","Cada recámara con su propia salida a terraza."],["monte-coch","Cochera 3D","Acceso vehicular resuelto en el nivel más bajo."]] },
-  { id:"ambar", nombre:"Ámbar", tipo:"arq", lugar:"Teitipac, Oaxaca", portada:"ambar-f", gancho:"Piedra, madera y sombra natural.",
-    vistas:[["ambar-f","Fachada diurna","Un volumen bajo con muro de piedra y árbol al frente."]] },
-  { id:"linnet", nombre:"Linnet", tipo:"arq", lugar:"Cholula, Puebla", portada:"linnet-f", gancho:"Escalera exterior como protagonista.",
-    vistas:[["linnet-f","Fachada","Terraza en planta alta y escalera que une el jardín con la casa."]] },
-  { id:"vertice", nombre:"Vértice", tipo:"arq", lugar:"Tlaxcala", portada:"vertice-f", gancho:"Luz lineal que dibuja la fachada.",
-    vistas:[["vertice-f","Fachada","Volúmenes blancos con jardinera y luz cálida al atardecer."]] },
-  { id:"contempo", nombre:"Contempo", tipo:"fachada", lugar:"Morelos, Edo. Méx.", portada:"contempo", gancho:"Un marco de luz en toda la fachada.",
-    vistas:[["contempo","Fachada","Marco de luz lineal, madera y muro de piedra con agua."]] },
-  { id:"r2", nombre:"R2", tipo:"fachada", lugar:"Pachuca, Hidalgo", portada:"r2-prop", antes:"r2-antes", gancho:"De bloque blanco a fachada con carácter.",
-    vistas:[["r2-antes","Antes","El volumen existente, sin materiales ni iluminación."],["r2-prop","Propuesta","Molduras, piedra, herrería y una línea de luz vertical."]] },
-  { id:"mistik", nombre:"Mistik", tipo:"fachada", lugar:"Oaxaca", portada:"mistik-n", gancho:"Marcos oscuros y luz rasante de noche.",
-    vistas:[["mistik-n","Vista nocturna","Marcos oscuros que enmarcan los volúmenes claros."],["mistik","Acceso","Luz rasante en piedra y balcón volado."]] },
-  { id:"oax27", nombre:"OAX", tipo:"fachada", lugar:"Oaxaca", portada:"oax-fach", gancho:"Una fachada vertical en terreno angosto.",
-    vistas:[["oax-fach","Fachada","Ladrillo, balcones curvos y cochera en un frente reducido."]] },
-  { id:"sienna", nombre:"Sienna", tipo:"ejecutivo", lugar:"Villagrán, Guanajuato", portada:"sienna-f3", gancho:"Negocio abajo, casa arriba.",
-    reto:"Un solo terreno tenía que funcionar como negocio y como casa, sin que uno estorbara al otro.",
-    sol:"Locales comerciales y estacionamiento al frente; la vivienda arriba, con acceso propio, alberca y amenidades. Piedra, madera y planos claros en fachada.",
-    entregas:["Plano arquitectónico y albañilería","Instalaciones eléctrica, hidráulica, sanitaria y gas","Cálculo y planos estructurales","Renders, plantas 3D y empastado"],
-    vistas:[["sienna-f3","Fachada principal","Render final con la postproducción más reciente."],["sienna-f2","Fachada","Los locales dan a la calle; la casa queda arriba, con más privacidad."],["sienna-pb","Planta baja 3D","Locales, estacionamiento y acceso independiente a la vivienda."],["sienna-iso","Isométrico","Cada nivel separado para entender el proyecto antes de construir."],["sienna-int1","Estancia","Piedra, madera y luz natural controlada."],["sienna-int2","Cocina abierta","Integrada a la estancia para que la casa se sienta amplia."]] },
-  { id:"pimpillos", nombre:"Pimpillos", tipo:"ejecutivo", lugar:"Yauhquemehcan, Tlaxcala", portada:"pimpillos-f", gancho:"Privacidad y luz para la familia.",
-    reto:"La familia quería una casa segura y privada sin perder iluminación ni ventilación.",
-    sol:"Tres niveles: zona social abajo, recámaras arriba y roof garden. Fachada oscura con piedra y madera y ventanas pensadas para la luz.",
-    entregas:["Proyecto arquitectónico e instalaciones","Planos estructurales completos","Renders, plantas 3D e isométrico","Caja de entrega y agenda"],
-    vistas:[["pimpillos-f","Fachada","Planos oscuros, piedra y madera."],["pimpillos-pb","Planta baja 3D","La zona social amueblada para leerla antes de construir."],["pimpillos-iso","Isométrico","Planta baja, alta y roof garden apilados."],["pimpillos-lat","Fachada lateral","La lectura completa desde la calle."]] },
-  { id:"onix", nombre:"Onix", tipo:"ejecutivo", lugar:"San Pedro Cholula, Puebla", portada:"onix-iso", gancho:"Tres niveles en terreno angosto.",
-    reto:"Había que crecer hacia arriba en un predio angosto y que cada nivel funcionara por sí solo.",
-    sol:"Planta baja, dos niveles y azotea, cada uno resuelto en planta 3D para revisar circulaciones antes de construir.",
-    entregas:["Proyecto ejecutivo completo","Plantas 3D por nivel","Isométrico del conjunto","Caja de entrega"],
-    vistas:[["onix-iso","Isométrico","El volumen completo con jardín y azotea."],["onix-pb","Planta baja 3D","Cochera, acceso y zona social en un frente angosto."]] },
-  { id:"zoca", nombre:"Zoca", tipo:"ejecutivo", lugar:"Salamanca, Guanajuato", portada:"zoca-f", gancho:"Construir seguro en suelo difícil.",
-    reto:"El estudio de suelo pidió mejorar el terreno antes de construir.",
-    sol:"Casa de 244 m² en terreno de 250 m², con mejoramiento de suelo de 1.20 m, zapatas corridas y aisladas, muros de carga con marcos y losa de vigueta y bovedilla.",
-    entregas:["Arquitectónico e instalaciones","Mecánica de suelos","Proyecto estructural","Renders y plantas 3D"],
-    vistas:[["zoca-f","Fachada","Volumen contemporáneo con piedra oscura y madera."],["zoca-pb","Planta baja 3D","Cochera doble, zona social y patio al fondo."]] },
-  { id:"crups", nombre:"Crüps", tipo:"interiores", lugar:"Carretera Puebla–Orizaba", portada:"crups-int", antes:"crups-antes", gancho:"Una cafetería donde la gente se queda.",
-    reto:"La cafetería necesitaba identidad propia y un espacio donde los clientes quisieran quedarse.",
-    sol:"Lounge, barra, mesa comunitaria y sanitarios. Madera, piedra oscura, herrería negra y luz lineal cálida.",
-    entregas:["Distribución","Renders de cada zona","Diseño de sanitarios","Plantas 3D"],
-    vistas:[["crups-antes","Antes","La cocina y el espacio existentes antes de intervenir."],["crups-int","Barra y menú","Barra de madera con exhibidor y menú iluminado."],["crups-planta","Planta 3D","Distribución completa: salón, barra, cocina, sanitarios y terraza."],["crups-ext","Exterior","Ladrillo, piedra y portal con la identidad del lugar."],["crups-1","Mesa comunitaria","Mesas largas para grupos y estancias largas."],["crups-2","Barra","El punto central, con vitrina y luz lineal."],["crups-3","Vista al paisaje","Ventanales que conectan con el exterior."],["crups-4","Lounge","Zona tranquila para trabajar o platicar."],["crups-wc","Sanitarios","Piedra y madera con la misma línea del café."]] },
-  { id:"gsd", nombre:"GSD", tipo:"interiores", lugar:"Tlaxcala", portada:"gsd-est", gancho:"Toda la casa con una sola idea.",
-    reto:"Cada espacio de la casa se sentía de un estilo distinto.",
-    sol:"Una sola paleta para toda la casa: estancia a doble altura, cocina, recámaras, baños y roof garden, con recorrido virtual.",
-    entregas:["Renders de más de 20 espacios","Recorrido virtual","Proyecto de interiores","Caja de entrega"],
-    vistas:[["gsd-est","Estancia","Doble altura con lambrín de madera."],["gsd-coc","Cocina comedor","Isla central y luz lineal en plafón."],["gsd-rec","Recámara principal","Tonos cálidos y cabecera iluminada."],["gsd-vest","Vestidor","Madera y luz puntual en el vestidor principal."],["gsd-bano","Baño principal","Piedra clara, madera y espejo iluminado."],["gsd-roof","Roof garden","La azotea como sala exterior."]] },
-  { id:"bellaforte", nombre:"Bellaforte", tipo:"interiores", lugar:"Tlaxcala", portada:"bella-ant", gancho:"Elegante y cálida a la vez.",
-    reto:"El cliente quería espacios elegantes que también se sintieran cómodos.",
-    sol:"Beige, arena y nogal, mármol en gran formato, lambrín de madera y luz cálida de 2700 a 3000 K.",
-    entregas:["Distribución","Renders de cada espacio","Isométricos","Video recorrido"],
-    vistas:[["bella-ant","Antesala","Candil de cristal, nichos y mobiliario curvo."],["bella-est","Estancia","Chimenea en piedra clara y luz indirecta."],["bella-esc","Escaleras","Madera y jardín interior con luz natural."]] },
-  { id:"oaxaca", nombre:"Oaxaca", tipo:"interiores", lugar:"Oaxaca", portada:"oax-sala", gancho:"Planta baja abierta y luminosa.",
-    reto:"Recibidor, sala, comedor, cocina y bar en una planta baja sin saturarla.",
-    sol:"Espacios abiertos con piedra, madera y piso claro en gran formato; cada zona con su propia luz.",
-    entregas:["Renders de cada zona","Cocina, bar y lectura","Propuesta de escalera"],
-    vistas:[["oax-sala","Sala comedor","Piedra y ventanales verticales."],["oax-coc","Cocina","Madera clara con barra."],["oax-rec","Recibidor","Piedra, madera y vegetación."]] }
+  { id:"altima", nombre:"Altima", tipo:"arq", portada:"altima-p" },
+  { id:"sienna", nombre:"Sienna", tipo:"ejecutivo", portada:"sienna-f3" },
+  { id:"contempo", nombre:"Contempo", tipo:"fachada", portada:"contempo" },
+  { id:"elantra", nombre:"Elantra", tipo:"arq", portada:"elantra-f" },
+  { id:"gsd", nombre:"GSD", tipo:"interiores", portada:"gsd-est" }
 ];
 
 const PASOS = [
@@ -1215,6 +1034,7 @@ const PASOS = [
 ];
 
 /* ========================================================= */
+if (location.hash === "#proyectos") location.replace("proyectos/");
 const $ = id => document.getElementById(id);
 const P = id => PROYECTOS.find(p => p.id === id);
 const img = (k, sm) => "img/" + k + (sm ? "-sm" : "") + ".webp";
@@ -1533,99 +1353,6 @@ function calc(){
 }
 $("r-wa").addEventListener("click", () => $("res").classList.add("enviado"));
 calc(); ir(0);
-
-/* Galería acordeón por servicio (PROPUESTA) */
-const GRUPOS = [
-  { k:"ejecutivo",  t:"Proyecto ejecutivo", d:"Todos los planos para construir: arquitectura, instalaciones, suelo y estructura.", ids:["sienna","pimpillos","zoca","onix"] },
-  { k:"arq",        t:"Arquitectónico",     d:"Diseño de la casa completa con plantas, fachadas y visualización 3D.", ids:["altima","elantra","montealva","ambar","linnet","vertice"] },
-  { k:"fachada",    t:"Fachadas",           d:"Renovamos la cara de tu casa o negocio. Toca “Ver antes” para comparar.", ids:["contempo","r2","mistik","oax27"] },
-  { k:"interiores", t:"Interiores",         d:"Espacios con una sola línea de materiales, luz y mobiliario.", ids:["gsd","crups","bellaforte","oaxaca"] }
-];
-const acord = $("acord"), tabs = $("serv-tabs"); let grupo = 0, activo = 0;
-const esTactil = matchMedia("(hover: none)").matches;
-if (esTactil) $("acord-lead").textContent = "Toca un proyecto para verlo en grande. Ábrelo para recorrer la solución completa.";
-GRUPOS.forEach((g, i) => {
-  const b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.id = "tab-" + g.k;
-  b.innerHTML = g.t + "<span>" + g.ids.length + "</span>"; b.onclick = () => verGrupo(i); tabs.appendChild(b);
-});
-function verGrupo(i){
-  grupo = i; activo = 0; const g = GRUPOS[i];
-  [...tabs.children].forEach((b, k) => b.setAttribute("aria-selected", k === i));
-  acord.setAttribute("aria-labelledby", "tab-" + g.k);
-  $("serv-desc").textContent = g.d;
-  acord.innerHTML = g.ids.map((id, n) => {
-    const p = P(id);
-    return '<article class="acord-it" tabindex="0" data-n="' + n + '" aria-label="' + p.nombre + '">' +
-      '<img src="' + img(p.portada) + '" alt="' + p.nombre + ', ' + tipoTxt(p.tipo) + '" loading="lazy">' +
-      (p.antes ? '<img class="alt" src="' + img(p.antes) + '" alt="' + p.nombre + ', antes" loading="lazy"><span class="tag marca-antes"><i></i>Antes</span>' : '') +
-      '<span class="acord-num">' + String(n + 1).padStart(2, "0") + '</span>' +
-      '<span class="acord-v">' + p.nombre + '</span>' +
-      '<div class="acord-info"><span class="tag"><i></i>' + tipoTxt(p.tipo) + '</span><h3>' + p.nombre + '</h3><p class="lugar">' + p.lugar + '</p><p class="gancho">' + p.gancho + '</p>' +
-      '<div class="acord-acc"><button type="button" class="btn btn-verde ver-sol">Explorar la solución</button>' +
-      (p.antes ? '<button type="button" class="btn btn-linea btn-antes" aria-pressed="false">Ver antes</button>' : '') + '</div></div></article>';
-  }).join("");
-  [...acord.children].forEach((it, n) => {
-    const id = g.ids[n];
-    if (!esTactil) it.addEventListener("mouseenter", () => activar(n));
-    it.addEventListener("click", e => {
-      if (e.target.closest(".ver-sol")) { abrir(id); return; }
-      const ba = e.target.closest(".btn-antes");
-      if (ba) { const on = it.classList.toggle("ver-antes"); ba.setAttribute("aria-pressed", on); ba.textContent = on ? "Ver propuesta" : "Ver antes"; return; }
-      if (activo !== n) activar(n); else if (!esTactil) abrir(id);
-    });
-    it.addEventListener("keydown", e => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (activo === n) abrir(id); else activar(n); }
-      if (e.key === "ArrowRight" || e.key === "ArrowDown") { e.preventDefault(); const m = (n + 1) % g.ids.length; activar(m); acord.children[m].focus(); }
-      if (e.key === "ArrowLeft" || e.key === "ArrowUp") { e.preventDefault(); const m = (n - 1 + g.ids.length) % g.ids.length; activar(m); acord.children[m].focus(); }
-    });
-  });
-  activar(0, true);
-}
-function activar(n, silencioso){
-  activo = n;
-  [...acord.children].forEach((it, k) => { it.classList.toggle("on", k === n); it.setAttribute("aria-expanded", k === n); if (k !== n) { it.classList.remove("ver-antes"); const ba = it.querySelector(".btn-antes"); if (ba) { ba.setAttribute("aria-pressed", "false"); ba.textContent = "Ver antes"; } } });
-  if (!silencioso && esTactil && innerWidth <= 820) setTimeout(() => acord.children[n].scrollIntoView({ behavior: quieto ? "auto" : "smooth", block: "nearest" }), 320);
-}
-verGrupo(0);
-
-/* Explorador */
-const dlg = $("exp"); let actual = null, vista = 0;
-function abrir(id){ pintar(id); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); document.body.style.overflow = "hidden"; }
-const FICHAS = ["altima", "elantra", "montealva", "mistik", "sienna", "pimpillos", "onix", "zoca", "crups", "gsd", "bellaforte", "oaxaca"];
-function pintar(id){
-  const fi = $("e-ficha"), hay = FICHAS.includes(id); fi.hidden = !hay; fi.style.display = hay ? "" : "none"; if (hay) fi.href = "proyectos/" + id + "/";
-  actual = P(id); vista = 0; const p = actual, i = PROYECTOS.indexOf(p);
-  $("e-tag").innerHTML = "<i></i>" + tipoTxt(p.tipo);
-  $("e-nombre").textContent = p.nombre; $("e-lugar").textContent = p.lugar;
-  $("e-reto").textContent = p.reto || ""; $("e-sol").textContent = p.sol || "";
-  $("e-ent").innerHTML = (p.entregas || []).map(e => "<li>" + e + "</li>").join("");
-  $("e-reto").parentElement.hidden = !p.reto; $("e-sol").parentElement.hidden = !p.sol; $("e-ent").parentElement.hidden = !(p.entregas && p.entregas.length);
-  setWa($("e-wa"), "Hola, vi el proyecto " + p.nombre + " en su página y quiero algo así.");
-  $("e-img").innerHTML = p.vistas.map(([k, t], j) => '<img src="' + img(k) + '" alt="' + p.nombre + ', ' + t + '"' + (j ? "" : ' class="on"') + '>').join("");
-  $("e-vistas").innerHTML = p.vistas.map(([k, t], j) => '<button type="button"><img src="' + img(k, true) + '" alt=""><span><b>Paso ' + (j + 1) + '</b>' + t + '</span></button>').join("");
-  [...$("e-vistas").children].forEach((b, j) => b.onclick = () => verVista(j));
-  const prev = PROYECTOS[(i - 1 + PROYECTOS.length) % PROYECTOS.length], next = PROYECTOS[(i + 1) % PROYECTOS.length];
-  $("e-prev").textContent = "← " + prev.nombre; $("e-prev").onclick = () => pintar(prev.id);
-  $("e-next").textContent = next.nombre + " →"; $("e-next").onclick = () => pintar(next.id);
-  verVista(0); document.querySelector(".exp-info").scrollTop = 0; document.querySelector(".exp-in").scrollTop = 0;
-}
-function verVista(j){
-  vista = j; const [, t, d] = actual.vistas[j];
-  [...$("e-img").children].forEach((im, k) => im.classList.toggle("on", k === j));
-  const tira = $("e-vistas"); [...tira.children].forEach((b, k) => b.setAttribute("aria-current", k === j));
-  const bt = tira.children[j]; tira.scrollLeft = Math.max(0, bt.offsetLeft - (tira.clientWidth - bt.offsetWidth) / 2);
-  $("e-nota").innerHTML = "<b>" + String(j + 1).padStart(2, "0") + "</b><p><strong>" + t + "</strong>" + d + "</p>";
-}
-function cerrar(){ if (dlg.close) dlg.close(); else dlg.removeAttribute("open"); }
-dlg.addEventListener("close", () => document.body.style.overflow = "");
-$("e-cerrar").onclick = cerrar;
-$("e-cot").onclick = () => { cerrar(); if (actual) { $("s-" + ({ejecutivo:"eje", arq:"arq", fachada:"fach", interiores:"int"}[actual.tipo] || "eje")).checked = true; calc(); ir(1); } };
-dlg.addEventListener("click", e => { if (e.target === dlg) cerrar(); });
-dlg.addEventListener("keydown", e => { if (!actual) return; const n = actual.vistas.length;
-  if (e.key === "ArrowRight") verVista((vista + 1) % n); if (e.key === "ArrowLeft") verVista((vista - 1 + n) % n); });
-let tx = null;
-$("e-img").addEventListener("touchstart", e => tx = e.touches[0].clientX, {passive:true});
-$("e-img").addEventListener("touchend", e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx, n = actual.vistas.length; if (Math.abs(dx) > 40) verVista((vista + (dx < 0 ? 1 : -1) + n) % n); tx = null; });
 
 /* Proceso */
 $("proc").innerHTML = PASOS.map(([t, d], i) => "<li><b>" + String(i + 1).padStart(2, "0") + "</b><h3>" + t + "</h3><p>" + d + "</p></li>").join("");
