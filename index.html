@@ -969,7 +969,7 @@ dialog.exp::backdrop{background:rgba(5,6,5,.85);backdrop-filter:blur(4px)}
   </div>
 </section>
 
-<!-- PROYECTOS (PROPUESTA) -->
+<!-- PROYECTOS -->
 <section class="sec" id="proyectos">
   <div class="wrap">
     <div class="head rv">
@@ -980,6 +980,7 @@ dialog.exp::backdrop{background:rgba(5,6,5,.85);backdrop-filter:blur(4px)}
     <div class="serv-tabs" role="tablist" aria-label="Servicios" id="serv-tabs"></div>
     <p class="serv-desc" id="serv-desc"></p>
     <div class="acord" id="acord" role="tabpanel"></div>
+    <p style="margin:26px 0 0;text-align:center"><a class="btn btn-verde" href="proyectos/">Ver catálogo completo</a></p>
   </div>
 </section>
 
@@ -1062,7 +1063,7 @@ dialog.exp::backdrop{background:rgba(5,6,5,.85);backdrop-filter:blur(4px)}
     <img src="img/logo-v.webp" alt="AGUILARQ Studio" width="74" height="56" loading="lazy">
     <p class="lema">Donde el diseño trasciende la forma.</p>
     <small>© <span id="anio">2026</span> AGUILARQ Studio · Puebla, México</small>
-    <small class="legal"><a href="recursos/">Recursos</a> · <a href="aviso-de-privacidad.html">Aviso de privacidad</a> · Este sitio no usa cookies</small>
+    <small class="legal"><a href="proyectos/">Proyectos</a> · <a href="recursos/">Recursos</a> · <a href="aviso-de-privacidad.html">Aviso de privacidad</a> · Este sitio no usa cookies</small>
   </div>
 </footer>
 
@@ -1092,6 +1093,7 @@ dialog.exp::backdrop{background:rgba(5,6,5,.85);backdrop-filter:blur(4px)}
       <div class="bloque"><h3>Lo que se entregó</h3><ul class="entregas" id="e-ent"></ul></div>
       <div class="exp-acc">
         <a class="btn btn-verde btn-sm" href="#cotiza" id="e-cot">Cotizar algo así</a>
+        <a class="btn btn-linea btn-sm" href="proyectos/" id="e-ficha" hidden>Ver ficha completa</a>
         <a class="btn btn-linea btn-sm" id="e-wa" href="#" target="_blank" rel="noopener">Escribir por WhatsApp</a>
       </div>
       <div class="exp-nav"><button type="button" id="e-prev"></button><button type="button" id="e-next"></button></div>
@@ -1589,7 +1591,9 @@ verGrupo(0);
 /* Explorador */
 const dlg = $("exp"); let actual = null, vista = 0;
 function abrir(id){ pintar(id); if (dlg.showModal) dlg.showModal(); else dlg.setAttribute("open",""); document.body.style.overflow = "hidden"; }
+const FICHAS = ["altima", "elantra", "montealva", "mistik", "sienna", "pimpillos", "onix", "zoca", "crups", "gsd", "bellaforte", "oaxaca"];
 function pintar(id){
+  const fi = $("e-ficha"), hay = FICHAS.includes(id); fi.hidden = !hay; fi.style.display = hay ? "" : "none"; if (hay) fi.href = "proyectos/" + id + "/";
   actual = P(id); vista = 0; const p = actual, i = PROYECTOS.indexOf(p);
   $("e-tag").innerHTML = "<i></i>" + tipoTxt(p.tipo);
   $("e-nombre").textContent = p.nombre; $("e-lugar").textContent = p.lugar;
