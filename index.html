@@ -184,7 +184,7 @@ h1,h2,h3{text-wrap:balance}
 .btn-sm{padding:11px 18px;font-size:14px}
 
 /* Encabezado */
-.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:rgba(13,15,13,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linea)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:60;background:rgba(13,15,13,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linea)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .top .logo img{height:28px;width:auto}
 .nav{display:flex;gap:28px;font-size:14px}
@@ -655,21 +655,67 @@ input[type=range]{width:100%;accent-color:var(--verde-hondo);height:28px}
 @media (max-width:640px){.rec{grid-template-columns:1fr}.rec-f{order:-1;justify-content:center;padding:12px 0 6px}.rec .btn{width:100%}}
 @media (prefers-reduced-motion:reduce){.rec-f img{transition:none}}
 
-/* Proceso compacto */
-.proc{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0;counter-reset:p}
-.proc li{border:1px solid var(--linea);border-radius:16px;padding:16px;background:var(--carbon-2);display:grid;gap:6px;align-content:start;min-width:0}
-.proc b{font-family:var(--f-cond);font-weight:400;font-size:30px;color:var(--verde);line-height:1}
-.proc h3{font-size:16px;color:var(--hueso);font-weight:600}
-.proc p{font-size:13.5px;color:var(--concreto);line-height:1.45}
-@media (max-width:1050px){.proc{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media (max-width:640px){
-  .proc{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gut) * -1);padding-inline:var(--gut);scroll-padding-inline:var(--gut);scrollbar-width:none}
-  .proc::-webkit-scrollbar{display:none}
-  .proc li{flex:0 0 62%;scroll-snap-align:start}
-}
+/* Márgenes entre cotizador, recursos y niveles */
+#cotiza{padding-bottom:clamp(36px,4.5vw,60px)}
+#recursos{padding-block:clamp(24px,3vw,40px) 0}
+
+@media (min-width:821px){#recursos{position:relative;z-index:1}#niveles{margin-top:calc(-1*max(0px,(100vh - 819px)/2))}}
+
+/* Mapa de presencia */
+.mx{padding-block:clamp(48px,6vw,80px)}
+.mx-g{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:clamp(20px,3vw,44px);align-items:center}
+.mx-t{display:grid;gap:14px;justify-items:start}
+.mx-t .cond{font-size:clamp(40px,5.6vw,70px)}
+.mx-t .lead{color:var(--concreto);font-size:clamp(16px,1.5vw,18px);max-width:36ch}
+.mx-cta{display:flex;align-items:flex-end;gap:14px}
+.mx-num{font-family:var(--f-cond);font-size:clamp(84px,11vw,150px);line-height:.82;color:var(--verde);font-variant-numeric:tabular-nums}
+.mx-cta span{font-size:15px;color:var(--concreto);line-height:1.3;padding-bottom:6px}
+.mx-plano{position:relative;border:1px solid var(--linea);border-radius:28px;background:radial-gradient(70% 80% at 62% 62%,rgba(69,193,67,.13),transparent 70%),var(--carbon-2);overflow:hidden;perspective:1100px;padding:clamp(12px,2vw,26px);--rx:0deg;--ry:0deg}
+.mx-plano::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(69,193,67,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(69,193,67,.07) 1px,transparent 1px);background-size:34px 34px;-webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 78%);mask-image:radial-gradient(ellipse at center,#000 30%,transparent 78%)}
+.mx-plano svg{position:relative;display:block;width:100%;height:auto;overflow:visible;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .5s ease-out}
+.mx-barrido{position:absolute;top:0;bottom:0;left:0;width:26%;background:linear-gradient(90deg,transparent,rgba(69,193,67,.2) 92%,var(--verde));transform:translateX(-110%);pointer-events:none}
+.mx.va .mx-barrido{animation:mxB 2.2s cubic-bezier(.5,0,.3,1) both}
+@keyframes mxB{to{transform:translateX(400%)}}
+.mx-fondo path{fill:#262B26;stroke:#4C554C;stroke-width:.9;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;fill-opacity:0}
+.mx.va .mx-fondo path{animation:mxT 1.5s var(--k) ease-out forwards}
+@keyframes mxT{60%{fill-opacity:0}to{stroke-dashoffset:0;fill-opacity:1}}
+.mx-est{opacity:0;cursor:pointer}
+.mx-est.ve{opacity:1}
+.mx-lado{fill:#1C6B1B;stroke:#1C6B1B;stroke-width:1;stroke-linejoin:round}
+.mx-cara{fill:var(--verde);stroke:#0D0F0D;stroke-width:.9;stroke-linejoin:round;transform:translateY(-5px);transition:transform .45s cubic-bezier(.2,1.4,.4,1),fill .3s}
+.mx-est.ve .mx-cara{animation:mxS .7s cubic-bezier(.2,1.5,.4,1)}
+@keyframes mxS{0%{transform:translateY(0);fill:#fff}45%{transform:translateY(-15px);fill:#C9F5C8}100%{transform:translateY(-5px)}}
+.mx-est.foco .mx-cara{transform:translateY(-10px);fill:var(--verde-2)}
+.mx-nodo{opacity:0;pointer-events:none;transition:opacity .4s}
+.mx-nodo.ve{opacity:1}
+.mx-nodo .pt{fill:var(--hueso);stroke:#0D0F0D;stroke-width:1.2}
+.mx-nodo.base .pt{fill:#0D0F0D;stroke:var(--hueso);stroke-width:2}
+.mx-nodo .on{fill:none;stroke:var(--hueso);stroke-width:1.2;opacity:0}
+.mx-nodo.base .on,.mx-nodo.foco .on{animation:mxO 1.8s ease-out infinite}
+@keyframes mxO{0%{transform:scale(1);opacity:.9}100%{transform:scale(6);opacity:0}}
+.mx-arcos{fill:none;pointer-events:none}
+.mx-arco{stroke:rgba(243,241,235,.5);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s ease-out,stroke .3s,stroke-width .3s}
+.mx-arco.ve{stroke-dashoffset:0}
+.mx-arco.foco{stroke:#fff;stroke-width:2}
+.mx-luz{stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-dasharray:.05 1.2;stroke-dashoffset:.06;opacity:0}
+.mx-luz.foco{opacity:1;animation:mxL 1.2s ease-in-out infinite}
+@keyframes mxL{to{stroke-dashoffset:-1}}
+.mx.fuera *{animation-play-state:paused!important}
+.mx-rot{position:absolute;left:clamp(16px,2.4vw,30px);bottom:clamp(14px,2.2vw,28px);display:grid;gap:2px;pointer-events:none}
+.mx-rot small{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--concreto);font-weight:600}
+.mx-nom{font-family:var(--f-cond);text-transform:uppercase;font-size:clamp(24px,3.2vw,42px);line-height:1;color:var(--hueso)}
+.mx-nom.cambia{animation:mxN .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes mxN{from{opacity:0;transform:translateY(12px)}}
+.mx-lista{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:7px;justify-content:center}
+.mx-lista button{font:500 13.5px/1 var(--f-texto);color:var(--concreto);background:transparent;border:1px solid var(--linea);border-radius:999px;padding:9px 13px;cursor:pointer;transition:color .3s,background .3s,border-color .3s}
+.mx-lista button.ve{color:var(--hueso);border-color:rgba(69,193,67,.5)}
+.mx-lista button.foco{background:var(--verde);border-color:var(--verde);color:var(--carbon)}
+.mx-cred{margin:12px 0 0;text-align:center;font-size:11px;color:#6F766D}
+@media (max-width:900px){.mx-g{grid-template-columns:1fr}.mx-t .cond br{display:none}.mx-rot{position:static;margin-top:6px}}
+@media (prefers-reduced-motion:reduce){.mx *{animation:none!important;transition:none!important}.mx .mx-fondo path{stroke-dashoffset:0;fill-opacity:1}.mx-barrido{display:none}}
 
 /* Por qué AGUILARQ */
-.porque{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:12px}
+.porque{display:grid;grid-template-columns:1fr 1.8fr;gap:12px}
 .porque>div{border:1px solid var(--linea);border-radius:20px;padding:clamp(20px,3vw,28px);background:var(--carbon-2);display:grid;gap:8px;align-content:start}
 .porque .gran{font-family:var(--f-cond);font-size:clamp(64px,8vw,96px);line-height:.85;color:var(--verde)}
 .porque .t{font-family:var(--f-serif);font-size:22px;color:var(--hueso);line-height:1.15}
@@ -677,7 +723,7 @@ input[type=range]{width:100%;accent-color:var(--verde-hondo);height:28px}
 .porque ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px;font-size:14px}
 .porque li{display:grid;grid-template-columns:16px 1fr;gap:8px}
 .porque li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--verde);margin-top:8px}
-@media (max-width:820px){.porque{grid-template-columns:1fr 1fr}.porque>div:last-child{grid-column:1/-1}}
+@media (max-width:820px){.porque{grid-template-columns:1fr}}
 
 /* Preguntas */
 .faq{border-top:1px solid var(--linea);max-width:860px}
@@ -732,7 +778,7 @@ input[type=range]{width:100%;accent-color:var(--verde-hondo);height:28px}
     <nav class="nav" aria-label="Secciones">
       <a href="#cotiza">Cotiza</a>
       <a href="proyectos/">Proyectos</a>
-      <a href="#proceso">Cómo trabajo</a>
+      <a href="#niveles">Cómo trabajo</a>
       <a href="recursos/">Recursos</a>
       <a href="#contacto">Contacto</a>
     </nav>
@@ -761,7 +807,6 @@ input[type=range]{width:100%;accent-color:var(--verde-hondo);height:28px}
       <div class="cifras">
         <div><b data-cuenta="50" data-suf="+">50+</b>proyectos</div>
         <div><b id="n-estados" data-cuenta="17">17</b>estados</div>
-        <div><b data-cuenta="7">7</b>pasos claros</div>
       </div>
       <div class="slide-info"><span class="num-s" id="num-s">01<small>/05</small></span><span id="slide-txt" aria-live="polite"></span><div class="dots" id="dots"></div></div>
     </div>
@@ -940,15 +985,24 @@ input[type=range]{width:100%;accent-color:var(--verde-hondo);height:28px}
   </div>
 </section>
 
-<!-- PROCESO -->
-<section class="sec" id="proceso" style="padding-top:0">
+<!-- MAPA DE PRESENCIA -->
+<section class="mx" id="estados" aria-label="Estados con presencia">
   <div class="wrap">
-    <div class="head rv">
-      <p class="eyebrow">Cómo trabajo</p>
-      <h2 class="cond">7 pasos, sin sorpresas</h2>
-      <p class="lead">Nada se construye hasta que apruebas cómo va a quedar.</p>
+    <div class="mx-g">
+      <div class="mx-t">
+        <p class="eyebrow">Presencia en México</p>
+        <h2 class="cond">Aquí hemos estado</h2>
+        <div class="mx-cta"><b class="mx-num">17</b><span>estados<br>con presencia</span></div>
+        <p class="lead">Base en Puebla. Si estás en otro estado o en Estados Unidos, nos vemos por videollamada.</p>
+      </div>
+      <div class="mx-plano">
+        <svg viewBox="-6 -14 805 526" role="img" aria-label="Mapa de México con los estados con presencia en verde"></svg>
+        <span class="mx-barrido" aria-hidden="true"></span>
+        <div class="mx-rot" aria-hidden="true"><small>Estado</small><span class="mx-nom">Puebla</span></div>
+      </div>
     </div>
-    <ol class="proc" id="proc"></ol>
+    <ul class="mx-lista" aria-label="Lista de estados"></ul>
+    <p class="mx-cred">Mapa base: <a href="https://github.com/VictorCazanave/svg-maps" target="_blank" rel="noopener">SVG Maps</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener">CC BY 4.0</a></p>
   </div>
 </section>
 
@@ -956,7 +1010,6 @@ input[type=range]{width:100%;accent-color:var(--verde-hondo);height:28px}
 <section class="sec" style="padding-top:0">
   <div class="wrap porque">
     <div><p class="gran">50+</p><p class="t">proyectos diseñados</p><p>Casas, interiores y negocios.</p></div>
-    <div><p class="gran" id="n-estados-2">17</p><p class="t">estados con presencia</p><p>Base en Puebla. Juntas por videollamada.</p></div>
     <div>
       <p class="eyebrow">Box de entrega</p>
       <p class="t">Tu proyecto ejecutivo llega en una caja hecha para tu casa.</p>
@@ -1012,6 +1065,7 @@ input[type=range]{width:100%;accent-color:var(--verde-hondo);height:28px}
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></symbol>
 </svg>
 
+<script src="mapa-mexico.js"></script>
 <script>
 /* =========================================================
    CONFIGURACIÓN — edita solo esta parte
@@ -1025,7 +1079,9 @@ const CONFIG = {
     { red: "facebook",  nombre: "Facebook",  detalle: "Aguilarq Studio Mx",   url: "https://www.facebook.com/aguilarq.studio.mx" },
     { red: "tiktok",    nombre: "TikTok",    detalle: "@aguilarq.studio.mx",  url: "https://www.tiktok.com/@aguilarq.studio.mx" }
   ],
-  estados: 17,
+  /* Estados con presencia. Para sumar uno, agrega su clave: agu bcn bcs cam chp chh coa col cmx dur gua gro hid jal mex mic mor nay nle oax pue que roo slp sin son tab tam tla ver yuc zac */
+  estadosLista: ["pue","tla","ver","oax","hid","mor","mex","cmx","gro","que","gua","mic","agu","roo","yuc","son","bcn"],
+  get estados(){ return this.estadosLista.length; },
   goatcounter: ""   /* código de GoatCounter (ej. "aguilarq"); vacío = estadísticas apagadas */
 };
 
@@ -1060,13 +1116,6 @@ const PROYECTOS = [
   { id:"gsd", nombre:"GSD", tipo:"interiores", portada:"gsd-est" }
 ];
 
-const PASOS = [
-  ["Sitio","Visito tu terreno y escucho lo que necesitas."],["Concepto","Te propongo una idea de distribución y estilo."],
-  ["Diseño","Plantas, cortes, fachadas y materiales."],["Visualización","Ves tu proyecto en imágenes realistas y apruebas."],
-  ["Detalle","Planos para construir: instalaciones y estructura."],["Obra","Acompaño la construcción si lo necesitas."],
-  ["Resultado","Tu espacio, tal como lo aprobaste."]
-];
-
 /* ========================================================= */
 if (location.hash === "#proyectos") location.replace("proyectos/");
 const $ = id => document.getElementById(id);
@@ -1078,7 +1127,7 @@ const TIPOS = { ejecutivo:"Proyecto ejecutivo", arq:"Proyecto arquitectónico", 
 const tipoTxt = t => TIPOS[t] || "Proyecto";
 document.querySelectorAll(".js-wa[data-msg]").forEach(a => setWa(a, a.dataset.msg));
 $("anio").textContent = new Date().getFullYear();
-$("n-estados").textContent = $("n-estados-2").textContent = CONFIG.estados; $("n-estados").dataset.cuenta = CONFIG.estados;
+$("n-estados").textContent = CONFIG.estados; $("n-estados").dataset.cuenta = CONFIG.estados;
 function toast(t){ const d=document.createElement("div"); d.className="toast"; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2200); }
 
 /* Portada */
@@ -1388,8 +1437,8 @@ function calc(){
 $("r-wa").addEventListener("click", () => $("res").classList.add("enviado"));
 calc(); ir(0);
 
-/* Proceso */
-$("proc").innerHTML = PASOS.map(([t, d], i) => "<li><b>" + String(i + 1).padStart(2, "0") + "</b><h3>" + t + "</h3><p>" + d + "</p></li>").join("");
+/* Mapa de presencia */
+mapaMx($("estados"), CONFIG.estadosLista);
 
 /* Contacto */
 const RIC = {
@@ -1410,7 +1459,7 @@ $("copiar").onclick = () => { if (navigator.clipboard) navigator.clipboard.write
 const quietoMov = matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (!quietoMov && "IntersectionObserver" in window) {
   document.documentElement.classList.add("js");
-  const extra = [...document.querySelectorAll(".card, .proc li, .porque > div, .faq details, .canal")];
+  const extra = [...document.querySelectorAll(".card, .porque > div, .faq details, .canal")];
   extra.forEach((el, i) => { el.classList.add("rv"); el.style.setProperty("--d", (i % 4) * 0.08 + "s"); });
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {rootMargin:"0px 0px -8% 0px"});
   document.querySelectorAll(".rv").forEach(el => io.observe(el));
