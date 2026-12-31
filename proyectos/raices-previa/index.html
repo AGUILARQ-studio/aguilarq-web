@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Raíces · Recorrido 3D interactivo en Oaxaca | AGUILARQ (vista previa)</title><meta name="robots" content="noindex,nofollow">
+
+<meta name="description" content="Recorre Raíces, una casa renovada en Oaxaca: gira la maqueta 3D, quítale el techo, camina por dentro y mueve el sol. Con renders, planos y diagramas.">
+<meta name="theme-color" content="#0D0F0D">
+<link rel="icon" href="../../img/icono.png">
+<link rel="canonical" href="https://aguilarqstudio.com.mx/proyectos/raices/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AGUILARQ Studio">
+<meta property="og:locale" content="es_MX">
+<meta property="og:url" content="https://aguilarqstudio.com.mx/proyectos/raices/">
+<meta property="og:title" content="Raíces · Recorrido 3D interactivo en Oaxaca | AGUILARQ">
+<meta property="og:description" content="Recorre Raíces, una casa renovada en Oaxaca: gira la maqueta 3D, quítale el techo, camina por dentro y mueve el sol. Con renders, planos y diagramas.">
+<meta property="og:image" content="https://aguilarqstudio.com.mx/img/og/raices.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="../../img/rz-dia.webp"><script type="importmap">{"imports":{"three":"../raices/js/three/build/three.module.min.js","three/addons/":"../raices/js/three/examples/jsm/"}}</script><link rel="stylesheet" href="../raices/css/raices.css?v=1"><style>/* Barra superior única (igual en todas las páginas) */
+.nb{position:sticky;top:0;z-index:40;background:rgba(13,15,13,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2B302B;padding-top:env(safe-area-inset-top,0px);font-family:"Work Sans",system-ui,sans-serif;color:#D8DBD4}
+.nb-in{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,56px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box}
+.nb img{height:28px;width:auto;display:block}
+.nb nav{display:flex;gap:28px;font-size:14px;line-height:1.6}
+.nb nav a{color:#D8DBD4;text-decoration:none}
+.nb nav a:hover{color:#45C143}
+.nb nav a[aria-current]{color:#45C143}
+.nb .nb-cta{display:inline-flex;align-items:center;font-weight:600;font-size:14px;line-height:1.6;text-decoration:none;color:#0D0F0D;background:#45C143;border-radius:999px;border:1px solid transparent;padding:11px 18px;white-space:nowrap;transition:background .2s,box-shadow .2s}
+.nb .nb-cta:hover{background:#86DC84;box-shadow:0 0 0 6px rgba(69,193,67,.14)}
+@media (max-width:820px){.nb nav{display:none}}
+</style>
+</head>
+<body>
+<header class="nb"><div class="nb-in"><a href="../../" aria-label="AGUILARQ Studio, inicio"><img src="../../img/logo.webp" alt="AGUILARQ Studio" width="111" height="28"></a><nav aria-label="Secciones"><a href="../../#cotiza">Cotiza</a><a href="../../proyectos/" aria-current="page">Proyectos</a><a href="../../#niveles">Cómo trabajo</a><a href="../../recursos/">Recursos</a><a href="../../#contacto">Contacto</a></nav><a class="nb-cta" href="../../#cotiza">Cotizar</a></div></header>
+<nav class="sub-nav" aria-label="Secciones de Raíces"><div><a href="#modelo">Recorrido 3D</a><a href="#cambio">Antes y después</a><a href="#funciona">Cómo funciona</a><a href="#materia">Materiales y planos</a><a href="#sigue">Lo que sigue</a></div></nav>
+<main>
+<div class="port" id="portada">
+ <img class="f" src="../../img/rz-dia.webp" alt="Fachada principal de Raíces de día"><img class="f n" src="../../img/rz-noche.webp" alt="">
+ <div class="port-t"><p class="eyebrow">Proyecto interactivo · Oaxaca</p><h1>Raíces</h1><p>Una casa que se renueva en los Valles Centrales de Oaxaca. Conserva los muros de la calle y abre el techo para que entre el día.</p>
+ <div class="acc"><a class="btn btn-v" href="#modelo" data-tour>Ver el recorrido 3D</a><a class="btn" href="#modelo">Explorar por mi cuenta</a></div></div>
+ <ul class="cifras"><li><b>258 m²</b>construidos en una planta</li><li><b>4</b>recámaras, 2 baños y tienda</li><li><b>3</b>domos, 26 m² de cielo</li><li><b>20 m</b>de fachada a la calle</li></ul>
+</div>
+
+<section class="osc" id="modelo">
+ <div class="cab"><p class="eyebrow">Muévela tú</p><h2>Recorre <em>la casa</em></h2><p class="en">Gira la maqueta, quítale el techo, entra a cada espacio y mueve el sol. La sombra que ves es la que tendrá la casa a esa hora.</p></div>
+ <div class="m-grid">
+  <div class="m-izq">
+   <div class="visor" id="visor">
+    <canvas aria-label="Modelo 3D de la casa. Arrastra para girar."></canvas>
+    <div class="poster" id="poster"><img src="../raices/img/isometrico.webp" alt="Isométrico de la casa con los tres domos sobre la azotea"><p><span id="carga-txt">Cargando el modelo 3D</span><i><b id="carga-bar"></b></i></p></div>
+    <div class="v-top">
+     <div class="seg" role="group" aria-label="Vista"><button type="button" data-vista="exterior" aria-pressed="true">Maqueta</button><button type="button" data-vista="planta" aria-pressed="false">Planta</button><button type="button" data-vista="pie" aria-pressed="false">Por dentro</button></div>
+     <div class="seg" role="group" aria-label="Techo"><button type="button" data-techo="puesto" aria-pressed="true">Con techo</button><button type="button" data-techo="despiece" aria-pressed="false">Despiece</button><button type="button" data-techo="oculto" aria-pressed="false">Sin techo</button></div>
+    </div>
+    <div class="pad" id="pad" hidden aria-label="Caminar"><button type="button" data-pad="gi:1" aria-label="Girar a la izquierda">↶</button><button type="button" data-pad="av:1" aria-label="Avanzar">▲</button><button type="button" data-pad="gi:-1" aria-label="Girar a la derecha">↷</button><button type="button" data-pad="av:-1" aria-label="Retroceder">▼</button></div>
+    <p class="pista" id="pista">Arrastra para girar. Rueda o pellizco para acercar.</p>
+   </div>
+   <div class="tour"><button type="button" id="tour" aria-pressed="false">Ver recorrido automático</button><p id="tour-txt" aria-live="polite">Un paseo de un minuto por fuera, por arriba y por dentro.</p></div>
+   <div class="sol-ctl" id="sol-ctl">
+    <button class="play" type="button" id="sol-play">Mover el sol</button>
+    <label class="rango"><span class="vh">Hora del día</span><input type="range" id="sol-r" min="0" max="1000" value="330"></label>
+    <div class="seg fechas" role="group" aria-label="Fecha"><button type="button" data-fecha="jun" aria-pressed="false">21 jun</button><button type="button" data-fecha="equ" aria-pressed="true">Equinoccio</button><button type="button" data-fecha="dic" aria-pressed="false">21 dic</button></div>
+    <p class="lee" id="sol-txt" aria-live="off"></p>
+   </div>
+  </div>
+  <div class="m-der">
+   <div class="lugares" id="lugares" role="group" aria-label="Ir a un espacio"></div>
+   <article class="ficha" id="ficha" aria-live="polite"></article>
+  </div>
+ </div>
+ <p class="ch g">Modelo 3D del proyecto, aligerado para verse en el navegador. Colores y materiales son esquemáticos: los acabados están en los renders. Sol calculado en hora solar para 16.9° de latitud norte, con cielo despejado.</p>
+</section>
+
+<section id="cambio">
+ <div class="cab"><p class="eyebrow">Antes y después</p><h2>La luz era <em>el problema</em></h2><p class="en">La casa tenía muros de medio metro y cuartos oscuros. El proyecto conserva la crujía de la calle, rehace todo lo que hay detrás y abre el techo en tres puntos.</p></div>
+ <div class="par">
+  <figure><img loading="lazy" src="../raices/img/antes.webp" alt="Fachada existente: muro claro, guardapolvo, cortina metálica y una puerta angosta"><figcaption><b>Antes.</b> Un muro, una cortina y una puerta. Octubre de 2026.</figcaption></figure>
+  <figure><img loading="lazy" src="../raices/img/fachada-cortina.webp" alt="Cortina de la tienda y farol bajo el pórtico" style="object-position:40% 50%"><figcaption><b>Después.</b> La cortina sigue en su sitio; la puerta se vuelve un nicho plantado.</figcaption></figure>
+ </div>
+ <figure id="d-cambio" class="dia">
+  <svg class="gr" id="tr" role="img" aria-label="Animación de la planta: levantamiento, demolición, vanos, muros nuevos y domos"></svg>
+  <div class="lado">
+   <h3>Qué se queda y qué se rehace</h3>
+   <ol class="pasos"><li><button type="button" data-t="0"><b>La casa levantada.</b> Muros gruesos, doce columnas y cuartos en fila.</button></li><li><button type="button" data-t="0.32"><b>Lo que se retira.</b> La zona rayada: 141 m² de construcción.</button></li><li><button type="button" data-t="0.6"><b>Muros nuevos.</b> De 0.15 m, más delgados: devuelven espacio a cada cuarto.</button></li><li><button type="button" data-t="1"><b>La casa nueva.</b> Zonas definidas y tres domos sobre el pasillo, el baño y la recámara 01.</button></li></ol>
+   <div class="ctl"><button class="play" type="button">Reproducir</button><input type="range" min="0" max="1000" aria-label="Avance de la transformación"></div>
+   <p class="ch g"><i class="k" style="background:#7a4b28"></i>Mampostería que se queda <i class="k" style="background:#B9BDB4"></i>Se retira <i class="k" style="background:#121412"></i>Muro nuevo <i class="k" style="background:#ffc21a"></i>Domos</p>
+  </div>
+ </figure>
+ <h3 class="sub">Lo que pidió la familia y cómo se resolvió</h3>
+ <ul class="doc">
+  <li><q>Siempre ha sido un problema la luz en esos cuartos</q><p>Tres domos suman 26.16 m² de cielo. La recámara 01, sin muro al exterior, se ilumina por el domo 03.</p></li>
+  <li><q>Un tragaluz lineal en el pasillo</q><p>El domo 01 mide 7.62 × 2.25 m y corre entre la crujía vieja y la nueva.</p></li>
+  <li><q>Espacios amplios, nada amontonado</q><p>Estancia, comedor y cocina comparten el pasillo. En cocina y comedor el techo sube a 3.85 m.</p></li>
+  <li><q>Cuatro recámaras con clóset de obra</q><p>De 13.65 a 21.16 m², cada una con clóset integrado al muro.</p></li>
+  <li><q>Una televisión de 85 pulgadas en la sala</q><p>El muro de 4.70 m de la estancia se viste de travertino y la recibe con holgura.</p></li>
+  <li><q>Fachada moderna, minimalista y sencilla</q><p>Un pórtico de 15.50 m enmarca la tienda y un nicho plantado.</p></li>
+ </ul>
+</section>
+
+<section class="con" id="funciona">
+ <div class="cab"><p class="eyebrow">Diagramas interactivos</p><h2>Cómo <em>funciona</em></h2><p class="en">Cinco diagramas, uno a la vez. Cada uno responde una pregunta sobre la casa.</p></div>
+ <div class="tabs" role="tablist" aria-label="Diagramas">
+  <button type="button" role="tab" id="t-luz" aria-controls="p-luz" aria-selected="true">¿Por dónde entra el sol?</button>
+  <button type="button" role="tab" id="t-rec" aria-controls="p-rec" aria-selected="false" tabindex="-1">¿Quién entra por dónde?</button>
+  <button type="button" role="tab" id="t-are" aria-controls="p-are" aria-selected="false" tabindex="-1">¿Cuánto mide cada espacio?</button>
+  <button type="button" role="tab" id="t-mur" aria-controls="p-mur" aria-selected="false" tabindex="-1">¿Cómo es el muro de la calle?</button>
+  <button type="button" role="tab" id="t-agu" aria-controls="p-agu" aria-selected="false" tabindex="-1">¿A dónde va el agua?</button>
+ </div>
+
+ <div class="panel osc" role="tabpanel" id="p-luz" aria-labelledby="t-luz">
+  <figure id="d-sol" class="dia ancho">
+   <svg class="gr" id="co" role="img" aria-label="Corte de la casa con los rayos del sol según la hora"></svg>
+   <div class="lado">
+    <h3>Un día dentro de la casa</h3>
+    <p>El corte va del patio a la calle, casi de poniente a oriente: sigue el camino del sol. Lo amarillo es sol directo.</p>
+    <ol class="pasos"><li><button type="button" data-t="0.2"><b>Mañana.</b> El sol toca la fachada; el pórtico de 0.50 m sombrea la parte alta.</button></li><li><button type="button" data-t="0.5"><b>Mediodía.</b> El domo 01 lleva sol directo al piso del pasillo.</button></li><li><button type="button" data-t="0.8"><b>Tarde.</b> Las ventanas de 1.50 × 2.05 m reciben el sol del poniente.</button></li></ol>
+    <div class="ctl"><button class="play" type="button">Reproducir</button><input type="range" min="0" max="1000" aria-label="Hora del día"></div>
+    <div class="seg fechas"><button type="button" data-f="jun">21 jun</button><button type="button" data-f="equ">Equinoccio</button><button type="button" data-f="dic">21 dic</button></div>
+    <p class="ch g" id="sol-lee" aria-live="off"></p>
+    <p class="ch g">El sol directo alcanza el piso del pasillo entre casi seis horas en diciembre y más de siete en junio. Cálculo geométrico, sin contar el marco ni el panel del domo.</p>
+   </div>
+  </figure>
+ </div>
+
+ <div class="panel osc" role="tabpanel" id="p-rec" aria-labelledby="t-rec" hidden>
+  <figure id="d-rec" class="dia">
+   <svg class="gr" id="re" role="img" aria-label="Recorridos de la familia y de los clientes sobre la planta"></svg>
+   <div class="lado">
+    <h3>Tienda y casa, cada una con su puerta</h3>
+    <p>La tienda atiende a la calle sin que nadie pase por la casa.</p>
+    <ol class="pasos"><li><button type="button" data-t="0.34"><b style="color:#45C143">Familia.</b> Portón de 3.75 m, cochera y puerta principal. El pasillo reparte a cocina, recámaras y baño.</button></li><li><button type="button" data-t="0.66"><b style="color:#45C143">Recámara principal.</b> Se llega por la estancia y el andador del patio.</button></li><li><button type="button" data-t="0.9"><b style="color:#E4B740">Clientes.</b> Cortina de 2.00 m directa a la banqueta. La bodega se surte desde la tienda.</button></li><li><button type="button" data-t="1"><b>Paso interior.</b> Una puerta de 1.20 m une tienda y pasillo: quien atiende no sale a la calle.</button></li></ol>
+    <div class="ctl"><button class="play" type="button">Reproducir</button><input type="range" min="0" max="1000" aria-label="Avance del recorrido"></div>
+   </div>
+  </figure>
+ </div>
+
+ <div class="panel" role="tabpanel" id="p-are" aria-labelledby="t-are" hidden>
+  <div class="dia">
+   <figure class="plano3d" id="p3d"><img src="../../img/rz-planta.webp" alt="Planta baja amueblada vista desde arriba"><svg viewBox="0 0 1088 1440" aria-hidden="true"></svg></figure>
+   <div class="lado">
+    <h3>Todo en una planta</h3>
+    <p>La vida en común ocupa el lado de la cochera y la calle; las recámaras miran al patio. Toca un espacio para ubicarlo.</p>
+    <div class="bar" id="bar"></div>
+    <div class="trio"><div><b>258 m²</b>construidos, con cochera</div><div><b>71 m²</b>libres de jardín y andador</div><div><b>0.78</b>de ocupación del polígono</div></div>
+    <svg id="alt" viewBox="0 0 640 250" role="img" aria-label="Alturas interiores: recámaras 3.05 metros, cocina y comedor 3.85 metros, pasillo bajo domo 4.33 metros"></svg>
+    <p class="ch g">Áreas interiores a paños de muro, con las cotas de ARQ-01.</p>
+   </div>
+  </div>
+ </div>
+
+ <div class="panel" role="tabpanel" id="p-mur" aria-labelledby="t-mur" hidden>
+  <figure id="d-mur" class="dia">
+   <svg id="mu" role="img" aria-label="Corte del muro de fachada con nicho, jardinera, pórtico y luz"></svg>
+   <div class="lado">
+    <h3>El muro que se vuelve jardín</h3>
+    <p>Medio metro de mampostería da para algo más que sostener el techo. El nicho se labra en su espesor y la casa le regala un jardín a la banqueta sin perder privacidad.</p>
+    <ol class="pasos"><li><button type="button" data-t="0.2"><b>Muro existente.</b> Mampostería de 0.50 m que se conserva.</button></li><li><button type="button" data-t="0.45"><b>Nicho y travertino.</b> 0.35 m de fondo; quedan 0.15 m de muro detrás.</button></li><li><button type="button" data-t="0.7"><b>Jardinera y pórtico.</b> El volado de 0.50 m protege la piedra de la lluvia.</button></li><li><button type="button" data-t="1"><b>Luz cálida.</b> Oculta bajo el pórtico y empotrada en el nicho.</button></li></ol>
+    <div class="ctl"><button class="play" type="button">Reproducir</button><input type="range" min="0" max="1000" aria-label="Capas del muro"></div>
+    <p class="ch g">El rebaje se revisa en el cálculo estructural. La jardinera lleva impermeabilizante y dren propios: del otro lado está la cocina. Detalle D-01, lámina ARQ-02.</p>
+   </div>
+  </figure>
+ </div>
+
+ <div class="panel" role="tabpanel" id="p-agu" aria-labelledby="t-agu" hidden>
+  <div class="dia">
+   <figure id="d-agu" class="plano3d"><img loading="lazy" src="../raices/img/conjunto.webp" alt="Planta de conjunto con los tres domos"><svg id="ag" aria-hidden="true"></svg></figure>
+   <div class="lado">
+    <h3>El camino del agua</h3>
+    <p>Las azoteas desaguan con pendiente de 2&nbsp;% hacia cuatro bajadas pluviales, siempre lejos de los domos. Los puntos azules son las bajadas.</p>
+    <dl><dt>Hidráulica y sanitaria</dt><dd>Tres núcleos húmedos: cocina contra el muro de la calle y los dos baños sobre la misma colindancia.</dd><dt>Eléctrica</dt><dd>Circuitos por zona, con la tienda separada de la casa. La fachada lleva su propio encendido.</dd><dt>Gas</dt><dd>Alimentación a la estufa, en el muro de la calle.</dd></dl>
+    <p class="ch g">Criterios generales. Recorridos, diámetros y cargas se indican en los planos de cada instalación.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="materia">
+ <div class="cab"><p class="eyebrow">Lo que se entrega</p><h2>Materiales <em>y planos</em></h2><p class="en">Seis materiales con una sola temperatura. Toca cualquier imagen para verla completa.</p></div>
+ <div class="muestras">
+  <div><i style="background-image:url(../raices/img/m-travertino.webp)"></i><p><b>Travertino</b>Nicho, estancia y comedor</p></div>
+  <div><i style="background-image:url(../raices/img/m-nogal.webp)"></i><p><b>Nogal</b>Plafón, alacenas y muebles</p></div>
+  <div><i style="background-image:url(../raices/img/m-piedra.webp)"></i><p><b>Piedra veteada</b>Cubiertas de cocina</p></div>
+  <div><i style="background-image:url(../raices/img/m-muro.webp)"></i><p><b>Aplanado fino</b>Muros interiores</p></div>
+  <div><i style="background-image:url(../raices/img/m-piso.webp)"></i><p><b>Piso gris cálido</b>Zona común</p></div>
+  <div><i style="background-image:url(../raices/img/m-hierro.webp)"></i><p><b>Herrería negra</b>Portón, ventanas y domos</p></div>
+ </div>
+ <h3 class="sub">Renders</h3>
+ <div class="tira" id="renders">
+  <button type="button" data-img="../../img/rz-dia.webp"><img src="../../img/rz-dia-sm.webp" alt="Fachada principal de día" loading="lazy"><span>Fachada de día</span></button>
+  <button type="button" data-img="../../img/rz-noche.webp"><img src="../../img/rz-noche-sm.webp" alt="Fachada de noche con luz cálida" loading="lazy"><span>Fachada de noche</span></button>
+  <button type="button" data-img="../../img/rz-estancia.webp"><img src="../../img/rz-estancia-sm.webp" alt="Estancia con muro de travertino y corrediza al jardín" loading="lazy"><span>Estancia</span></button>
+  <button type="button" data-img="../../img/rz-cocina.webp"><img src="../../img/rz-cocina-sm.webp" alt="Cocina con isla, alacenas de nogal y piedra veteada" loading="lazy"><span>Cocina</span></button>
+  <button type="button" data-img="../../img/rz-comedor.webp"><img src="../../img/rz-comedor-sm.webp" alt="Comedor alto y angosto con muro de travertino" loading="lazy"><span>Comedor</span></button>
+  <button type="button" data-img="../../img/rz-planta.webp"><img src="../../img/rz-planta-sm.webp" alt="Planta amueblada vista desde arriba" loading="lazy"><span>Planta 3D</span></button>
+ </div>
+ <h3 class="sub">Planos</h3>
+ <div class="tira planos" id="planos">
+  <button type="button" data-img="../raices/img/lamina-1.webp"><img src="../raices/img/lamina-1.webp" alt="Lámina ARQ-01" loading="lazy"><span><b>ARQ-01.</b> Planta, conjunto, fachada y corte b-b'</span></button>
+  <button type="button" data-img="../raices/img/lamina-2.webp"><img src="../raices/img/lamina-2.webp" alt="Lámina ARQ-02" loading="lazy"><span><b>ARQ-02.</b> Fachadas, corte a-a' y siete detalles</span></button>
+  <button type="button" data-img="../raices/img/lamina-3.webp"><img src="../raices/img/lamina-3.webp" alt="Lámina ARQ-03" loading="lazy"><span><b>ARQ-03.</b> Alzados artísticos</span></button>
+  <button type="button" data-img="../raices/img/corte-bb.webp"><img src="../raices/img/corte-bb.webp" alt="Corte longitudinal b-b'" loading="lazy"><span><b>Corte b-b'.</b> Recámaras, estancia y cochera</span></button>
+  <button type="button" data-img="../raices/img/corte-aa.webp"><img src="../raices/img/corte-aa.webp" alt="Corte transversal a-a'" loading="lazy"><span><b>Corte a-a'.</b> Recámara, pasillo y cocina</span></button>
+ </div>
+ <p class="ch g">Láminas de 90 × 60 cm. Si una medida difiere, manda el plano. Muestras tomadas de los renders: marcas y formatos se definen con el proveedor.</p>
+</section>
+
+<section class="osc" id="sigue">
+ <div class="cab"><p class="eyebrow">Del proyecto a la obra</p><h2>Lo que <em>sigue</em></h2><p class="en">El proyecto arquitectónico está resuelto. Estos puntos se afinan antes de construir, con los proveedores y el responsable estructural.</p></div>
+ <ul class="pend">
+  <li><b>Estructura</b>Mecánica de suelos, cálculo de losas y revisión del muro existente en los vanos y el nicho.</li>
+  <li><b>Domos</b>Tipo de panel y ventilación, según el proveedor.</li>
+  <li><b>Acabados</b>Espesores de piedra y duela, goteros e impermeabilizante.</li>
+  <li><b>Medición en obra</b>Se miden los vanos antes de fabricar portón, cortina, ventanas y domos.</li>
+ </ul>
+ <div class="firma"><div class="logos"><img src="../raices/img/aguilarq-b.webp" alt="AGUILARQ Studio" width="450" height="113" loading="lazy"><img src="../raices/img/construproceso-b.webp" alt="ConstruProceso" width="450" height="123" loading="lazy"></div><p class="ch g">Un proyecto de AGUILARQ Studio y ConstruProceso. Gestión de proyecto: Arq. Abdiel Aguilar Sánchez. Diciembre de 2026. Los datos del cliente están reservados.</p></div>
+</section>
+
+<section class="cierre">
+ <div class="cta"><p class="eyebrow">Tu proyecto</p><h2>¿Quieres recorrer <em>así tu casa?</em></h2><p>Cuéntanos qué quieres construir o renovar. Te respondemos por WhatsApp con una propuesta y tu cotización.</p>
+  <div class="acc"><a class="btn btn-v" href="https://wa.me/525644989020?text=Hola%2C%20recorr%C3%AD%20el%20proyecto%20Ra%C3%ADces%20en%203D%20y%20quiero%20algo%20as%C3%AD%20para%20mi%20casa." target="_blank" rel="noopener">Escribir por WhatsApp</a><button type="button" class="btn" id="compartir">Compartir este proyecto</button></div></div>
+ <h3 class="sub">Más proyectos</h3>
+ <div class="otros"><a href="../montealva/"><img src="../../img/monte-terr-sm.webp" alt="" loading="lazy"><span><b>Montealva</b>Proyecto arquitectónico · Veracruz</span></a><a href="../tulum/"><img src="../../img/q-tul-post-sm.webp" alt="" loading="lazy"><span><b>Tulum</b>Proyecto arquitectónico · Quintana Roo</span></a><a href="../ambar/"><img src="../../img/q-amb-f-sm.webp" alt="" loading="lazy"><span><b>Ámbar</b>Proyecto arquitectónico · Oaxaca</span></a></div>
+</section>
+</main>
+
+<dialog id="lupa" aria-label="Imagen ampliada"><button type="button" id="lupa-x" aria-label="Cerrar">Cerrar</button><img alt=""><p></p></dialog>
+
+<footer class="pie"><div class="wrap">
+  <img src="../../img/logo-v.webp" alt="AGUILARQ Studio" width="61" height="46" loading="lazy">
+  <p>Donde el diseño trasciende la forma.</p>
+  <small>© 2026 AGUILARQ Studio · Puebla, México · <a href="../../recursos/">Recursos</a> · <a href="../../aviso-de-privacidad.html">Aviso de privacidad</a></small>
+</div></footer>
+<script src="../raices/js/datos.js?v=1"></script><script src="../raices/js/diagramas.js?v=1"></script><script src="../raices/js/pagina.js?v=1"></script>
+<script type="module" src="js/modelo.js?v=2"></script>
+<script src="../../menu.js?v=2"></script>
+</body></html>
