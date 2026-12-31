@@ -15,12 +15,12 @@
 <meta property="og:url" content="https://aguilarqstudio.com.mx/proyectos/raices/">
 <meta property="og:title" content="Raíces · Recorrido 3D interactivo en Oaxaca | AGUILARQ">
 <meta property="og:description" content="Recorre Raíces, una casa renovada en Oaxaca: gira la maqueta 3D, quítale el techo, camina por dentro y mueve el sol. Con renders, planos y diagramas.">
-<meta property="og:image" content="https://aguilarqstudio.com.mx/img/og/raices.jpg">
+<meta property="og:image" content="https://aguilarqstudio.com.mx/img/og/raices.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Work+Sans:wght@400;500;600&display=swap">
-<link rel="preload" as="image" href="../../img/rz-dia.webp"><script type="importmap">{"imports":{"three":"./js/three/build/three.module.min.js","three/addons/":"./js/three/examples/jsm/"}}</script><link rel="stylesheet" href="css/raices.css?v=1"><style>/* Barra superior única (igual en todas las páginas) */
+<link rel="preload" as="image" href="../../img/rz-dia.webp"><script type="importmap">{"imports":{"three":"./js/three/build/three.module.min.js","three/addons/":"./js/three/examples/jsm/"}}</script><link rel="stylesheet" href="css/raices.css?v=2"><style>/* Barra superior única (igual en todas las páginas) */
 .nb{position:sticky;top:0;z-index:40;background:rgba(13,15,13,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2B302B;padding-top:env(safe-area-inset-top,0px);font-family:"Work Sans",system-ui,sans-serif;color:#D8DBD4}
 .nb-in{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,56px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box}
 .nb img{height:28px;width:auto;display:block}
@@ -50,7 +50,7 @@
   <div class="m-izq">
    <div class="visor" id="visor">
     <canvas aria-label="Modelo 3D de la casa. Arrastra para girar."></canvas>
-    <div class="poster" id="poster"><img src="img/isometrico.webp" alt="Isométrico de la casa con los tres domos sobre la azotea"><p><span id="carga-txt">Cargando el modelo 3D</span><i><b id="carga-bar"></b></i></p></div>
+    <div class="poster" id="poster"><img src="img/maqueta.webp" alt="Maqueta 3D de la casa con el camino del sol"><p><span id="carga-txt">Cargando el modelo 3D</span><i><b id="carga-bar"></b></i></p></div>
     <div class="v-top">
      <div class="seg" role="group" aria-label="Vista"><button type="button" data-vista="exterior" aria-pressed="true">Maqueta</button><button type="button" data-vista="planta" aria-pressed="false">Planta</button><button type="button" data-vista="pie" aria-pressed="false">Por dentro</button></div>
      <div class="seg" role="group" aria-label="Techo"><button type="button" data-techo="puesto" aria-pressed="true">Con techo</button><button type="button" data-techo="despiece" aria-pressed="false">Despiece</button><button type="button" data-techo="oculto" aria-pressed="false">Sin techo</button></div>
@@ -71,7 +71,7 @@
    <article class="ficha" id="ficha" aria-live="polite"></article>
   </div>
  </div>
- <p class="ch g">Modelo 3D del proyecto, aligerado para verse en el navegador. Colores y materiales son esquemáticos: los acabados están en los renders. Sol calculado en hora solar para 16.9° de latitud norte, con cielo despejado.</p>
+ <p class="ch g">Modelo 3D del proyecto, aligerado para verse en el navegador. Colores y materiales son esquemáticos: los acabados están en los renders. El paisaje es ambientación, no el entorno real. Sol calculado en hora solar para 16.9° de latitud norte, con cielo despejado.</p>
 </section>
 
 <section id="cambio">
@@ -234,6 +234,6 @@
   <small>© 2026 AGUILARQ Studio · Puebla, México · <a href="../../recursos/">Recursos</a> · <a href="../../aviso-de-privacidad.html">Aviso de privacidad</a></small>
 </div></footer>
 <script src="js/datos.js?v=1"></script><script src="js/diagramas.js?v=1"></script><script src="js/pagina.js?v=1"></script>
-<script type="module" src="js/modelo.js?v=1"></script>
+<script type="module" src="js/modelo.js?v=3"></script>
 <script src="../../menu.js?v=2"></script>
 </body></html>

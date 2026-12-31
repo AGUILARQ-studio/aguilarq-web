@@ -1,5 +1,5 @@
 // Conecta el visor 3D con sus controles: vistas, techo, sol, espacios y ficha.
-import {crea, sol, orto} from './visor.js?v=1';
+import {crea, sol, orto} from './visor.js?v=3';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const QUIETO = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
