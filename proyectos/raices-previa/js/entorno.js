@@ -171,25 +171,25 @@ export function entorno({R, S, cam, calidad}) {
   // ---------- relieve, rugosidad variable y sombra de contacto para cualquier material estándar
   function relieve(m, {grano: gr = 0, esc = 1.6, mancha = 0, rug = 0, vidrio = false} = {}) {
     m.onBeforeCompile = s => {
-      Object.assign(s.uniforms, {uAO: U.uAO, uRes: U.uRes, uAOk: U.uAOk, uGrano: U.uGrano});
+      Object.assign(s.uniforms, {uAO: U.uAO, uRes: U.uRes, uAOk: U.uAOk, uGrano: U.uGrano, uGr: {value: gr * esc}, uEs: {value: esc}, uMa: {value: mancha}, uRu: {value: rug}});
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vPM;').replace('#include <project_vertex>', '#include <project_vertex>\nvPM=(modelMatrix*vec4(transformed,1.)).xyz;');
       let f = s.fragmentShader.replace('#include <common>', `#include <common>
-        varying vec3 vPM;uniform sampler2D uAO,uGrano;uniform vec2 uRes;uniform float uAOk;
+        varying vec3 vPM;uniform sampler2D uAO,uGrano;uniform vec2 uRes;uniform float uAOk,uGr,uEs,uMa,uRu;
         vec2 cara(){vec3 n=abs(cross(dFdx(vPM),dFdy(vPM)));return n.y>n.x&&n.y>n.z?vPM.xz:n.x>n.z?vPM.zy:vPM.xy;}`);
-      if (mancha) f = f.replace('#include <map_fragment>', `#include <map_fragment>\n{vec2 q=cara();float n=texture2D(uGrano,q*.045).r*.65+texture2D(uGrano,q*.31+.4).r*.35;diffuseColor.rgb*=1.+${mancha.toFixed(3)}*(n-.5)*2.;}`);
-      if (rug) f = f.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+${rug.toFixed(3)}*(.5-dot(diffuseColor.rgb,vec3(.33)))+${(rug * .5).toFixed(3)}*(texture2D(uGrano,cara()*.7).r-.5),.05,1.);`);
+      f = f.replace('#include <map_fragment>', `#include <map_fragment>\n{vec2 q=cara();float n=texture2D(uGrano,q*.045).r*.65+texture2D(uGrano,q*.31+.4).r*.35;diffuseColor.rgb*=1.+uMa*(n-.5)*2.;}`);
+      f = f.replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+uRu*(.5-dot(diffuseColor.rgb,vec3(.33)))+uRu*.5*(texture2D(uGrano,cara()*.7).r-.5),.05,1.);`);
       if (gr) f = f.replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
         {vec3 an=abs(cross(dFdx(vPM),dFdy(vPM)));vec3 tx,ty;if(an.y>an.x&&an.y>an.z){tx=vec3(1.,0.,0.);ty=vec3(0.,0.,1.);}else if(an.x>an.z){tx=vec3(0.,0.,1.);ty=vec3(0.,1.,0.);}else{tx=vec3(1.,0.,0.);ty=vec3(0.,1.,0.);}
-        vec2 q=cara()*${esc.toFixed(2)};const float e=.0045;
+        vec2 q=cara()*uEs;const float e=.0045;
         float h0=texture2D(uGrano,q).r+.4*texture2D(uGrano,q*2.7+.2).r,hx=texture2D(uGrano,q+vec2(e,0.)).r+.4*texture2D(uGrano,(q+vec2(e,0.))*2.7+.2).r,hy=texture2D(uGrano,q+vec2(0.,e)).r+.4*texture2D(uGrano,(q+vec2(0.,e))*2.7+.2).r;
-        vec2 dh=vec2(hx-h0,hy-h0)/e*${(gr * esc).toFixed(5)};dh*=clamp(12./length(vViewPosition),.0,1.);
+        vec2 dh=vec2(hx-h0,hy-h0)/e*uGr;dh*=clamp(12./length(vViewPosition),.0,1.);
         normal=normalize(normal-(viewMatrix*vec4(tx*dh.x+ty*dh.y,0.)).xyz);}`);
       f = f.replace('#include <aomap_fragment>', `#include <aomap_fragment>
         if(uAOk>0.){float o=mix(1.,texture2D(uAO,gl_FragCoord.xy/uRes).r,uAOk);reflectedLight.indirectDiffuse*=o;reflectedLight.indirectSpecular*=mix(1.,o,.8);reflectedLight.directDiffuse*=mix(1.,o,.25);}`);
       if (vidrio) f = f.replace('#include <opaque_fragment>', `{float c=abs(dot(normal,normalize(vViewPosition)));float fr=.05+.95*pow(1.-c,4.);float br=max(outgoingLight.r,max(outgoingLight.g,outgoingLight.b));diffuseColor.a=clamp(max(diffuseColor.a,fr*.85)+smoothstep(2.,12.,br)*.5,0.,1.);}\n#include <opaque_fragment>`);
       s.fragmentShader = f;
     };
-    m.customProgramCacheKey = () => ['rel', gr, esc, mancha, rug, vidrio].join();
+    m.customProgramCacheKey = () => ['rel', !!gr, !!vidrio].join();
     return m;
   }
 
@@ -231,8 +231,16 @@ export function entorno({R, S, cam, calidad}) {
     intRT && intRT.dispose(); intRT = prev; U.uAOk.value = k; domo.material.uniforms.uGris.value = 0; return Math.exp(L / n);
   }
 
+  // compila todos los materiales antes de mostrar la maqueta, para que nada se congele al primer giro o al entrar
+  async function calienta() {
+    const t = [], kick = () => { for (const d of [null, cubo]) { R.setRenderTarget(d); t.push(R.compileAsync(S, cam)); } R.setRenderTarget(null); };
+    kick(); if (!intRT) intRT = pm.fromCubemap(cubo.texture); const e = S.environment; S.environment = intRT.texture; kick(); S.environment = e;
+    await Promise.race([Promise.all(t), new Promise(k => setTimeout(k, 15000))]);
+  }
+
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = V3(0, 1, 0);
   return {
+    calienta,
     U, ao, relieve, nicho, sonda, exteriores, pasto: iP, alto,
     listo(f) { avisa = f; },
     // hora: colores del cielo, bruma, luz de árboles y sus sombras

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {entorno} from './entorno.js?v=2';
+import {entorno} from './entorno.js?v=3';
 
 const LAT = 16.93 * Math.PI / 180, GIRO = 12 * Math.PI / 180;
 const DECL = {jun: 23.44, equ: 0, dic: -23.44};
@@ -221,7 +221,7 @@ export function crea(lienzo, {alCargar = () => {}, alProgreso = () => {}, alCamb
 
   // ---- carga
   const car = new GLTFLoader(); car.setMeshoptDecoder(MeshoptDecoder);
-  function monta(g) {
+  async function monta(g) {
     for (const c of [...g.scene.children]) capas[c.name] = c;
     const aso = g.parser.associations, hechos = new Map(), ocultos = [];
     for (const n in capas) capas[n].traverse(o => {
@@ -251,7 +251,9 @@ export function crea(lienzo, {alCargar = () => {}, alProgreso = () => {}, alCamb
       const c = X.length ? (X[0] + X[X.length - 1]) / 2 : 9.6; // luz cálida de fachada al caer el sol
       for (const [x, y, z, p, l] of [[c - 2.2, 2.7, .28, 9, 5], [c + 2.2, 2.7, .28, 9, 5], [5.25, 2.2, .75, 3.5, 4], [14.88, 2.2, .75, 3.5, 4]]) { const f = new THREE.PointLight('#ffb870', 0, l, 1.8); f.position.set(x, y, z); S.add(f); faroles.push(k => { f.intensity = E.modo === 'pie' && pie.z < -.4 ? 0 : p * k; }); }
     }
-    E.listo = true; ponTecho(); ponSol(); luzAmbiente(true); expo = expoMeta; alCargar();
+    ponTecho(); ponSol(); luzAmbiente(true); alProgreso(.97);
+    await ent.calienta(); alProgreso(1); R.shadowMap.needsUpdate = true; ent.sonda(new THREE.Vector3(13, 1.7, -8.5)); ent.fuera();
+    E.listo = true; sombra = true; expo = expoMeta; pide(); alCargar();
   }
   // El modelo es un .glb comprimido (meshopt); se descarga una sola vez y muestra su avance.
   async function carga(url, peso) {
@@ -261,7 +263,7 @@ export function crea(lienzo, {alCargar = () => {}, alProgreso = () => {}, alCamb
       for (;;) { const {done, value} = await lee.read(); if (done) break; trozos.push(value); tot += value.length; alProgreso(Math.min(.95, .95 * tot / peso)); }
       const todo = new Uint8Array(tot); let o = 0; for (const u of trozos) { todo.set(u, o); o += u.length; }
       await MeshoptDecoder.ready;
-      monta(await new Promise((ok, mal) => car.parse(todo.buffer, '', ok, mal)));
+      await monta(await new Promise((ok, mal) => car.parse(todo.buffer, '', ok, mal)));
     } catch (e) { console.error(e); alCargar(e); }
   }
 
@@ -316,6 +318,7 @@ export function crea(lienzo, {alCargar = () => {}, alProgreso = () => {}, alCamb
     }
     if (E.listo) { if (E.modo === 'pie') { if (!anim || anim.camina) luzCuarto(cam.position.distanceTo(fijo) < 1.6 ? ultSonda.clone() : cam.position); } else if (luzAmbiente()) sucio = true; }
     if (Math.abs(expo - expoMeta) > .004) { expo += (expoMeta - expo) * Math.min(1, dt * 3.2); sucio = true; } R.toneMappingExposure = expo;
+    if (!E.listo && capas.casa) return;
     if (!sucio) { seguidos = 0; return; } sucio = false;
     // rótulos a tamaño constante en pantalla
     const esc = Math.tan(cam.fov * Math.PI / 360) * 2;
