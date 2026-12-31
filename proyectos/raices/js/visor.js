@@ -171,7 +171,7 @@ export function crea(lienzo, {alCargar = () => {}, alProgreso = () => {}, alCamb
   };
   let anim = null, yaw = 0, pitch = 0, vistaAct = 'exterior', movio = false; orb.addEventListener('start', () => { movio = true; });
   const pie = new THREE.Vector3();
-  function vuela(pos, mira, {fov = cam.fov, dur = 1.1, fin} = {}) {
+  function vuela(pos, mira, {fov = cam.fov, dur = .8, fin} = {}) {
     const p0 = cam.position.clone(), q0 = cam.quaternion.clone(), f0 = cam.fov;
     const m = new THREE.Matrix4().lookAt(new THREE.Vector3(...pos), new THREE.Vector3(...mira), new THREE.Vector3(0, 1, 0));
     const q1 = new THREE.Quaternion().setFromRotationMatrix(m);

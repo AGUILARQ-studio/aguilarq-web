@@ -1,5 +1,5 @@
 // Conecta el visor 3D con sus controles: vistas, techo, sol, espacios y ficha.
-import {crea, sol, orto} from './visor.js?v=3';
+import {crea, sol, orto} from './visor.js?v=4';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const QUIETO = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -85,15 +85,15 @@ if (v) {
 
   // recorrido automático: una secuencia de vistas con el sol en movimiento; cualquier toque lo detiene
   const PASOS = [
-    {k: 'maqueta', dur: 9, techo: 'puesto', sol: [.1, .5], gira: .11, txt: 'La casa completa bajo el camino del sol'},
-    {k: 'maqueta', dur: 6, techo: 'despiece', sol: [.5, .5], gira: .11, txt: 'Se levanta el techo: dos losas y tres domos'},
-    {k: 'planta', dur: 9, techo: 'oculto', sol: [.28, .78], txt: 'Desde arriba: las manchas de luz son los domos'},
-    {k: 'pasillo', dur: 7, sol: [.42, .56], gira: .05, txt: 'El pasillo bajo el domo 01, a mediodía'},
-    {k: 'cocina', dur: 6, sol: [.5, .5], gira: -.06, txt: 'La cocina, en la parte vieja de la casa'},
-    {k: 'comedor', dur: 5, sol: [.5, .5], gira: .04, txt: 'El comedor: más alto que ancho'},
-    {k: 'estancia', dur: 7, sol: [.68, .86], gira: .05, txt: 'La estancia recibe el sol de la tarde'},
-    {k: 'principal', dur: 5, sol: [.8, .8], gira: -.05, txt: 'La recámara principal, aparte'},
-    {k: 'fachada', dur: 6, techo: 'puesto', sol: [.14, .3], txt: 'La fachada, con el sol de la mañana'}
+    {k: 'maqueta', dur: 4.5, techo: 'puesto', sol: [.1, .5], gira: .18, txt: 'La casa completa bajo el camino del sol'},
+    {k: 'maqueta', dur: 3, techo: 'despiece', sol: [.5, .5], gira: .18, txt: 'Se levanta el techo: dos losas y tres domos'},
+    {k: 'planta', dur: 4.5, techo: 'oculto', sol: [.28, .78], txt: 'Desde arriba: las manchas de luz son los domos'},
+    {k: 'pasillo', dur: 3.5, sol: [.42, .56], gira: .08, txt: 'El pasillo bajo el domo 01, a mediodía'},
+    {k: 'cocina', dur: 3, sol: [.5, .5], gira: -.10, txt: 'La cocina, en la parte vieja de la casa'},
+    {k: 'comedor', dur: 2.5, sol: [.5, .5], gira: .06, txt: 'El comedor: más alto que ancho'},
+    {k: 'estancia', dur: 3.5, sol: [.68, .86], gira: .08, txt: 'La estancia recibe el sol de la tarde'},
+    {k: 'principal', dur: 2.5, sol: [.8, .8], gira: -.08, txt: 'La recámara principal, aparte'},
+    {k: 'fachada', dur: 3, techo: 'puesto', sol: [.14, .3], txt: 'La fachada, con el sol de la mañana'}
   ];
   const bt = $('#tour'), tx = $('#tour-txt'); let turno = 0;
   const espera = (s, id, cada) => new Promise(ok => { const t0 = performance.now(); const f = n => { if (id !== turno) return ok(false); const k = Math.min(1, (n - t0) / 1000 / s); cada && cada(k); k < 1 ? requestAnimationFrame(f) : ok(true); }; requestAnimationFrame(f); });
@@ -104,7 +104,7 @@ if (v) {
       const p = PASOS[i]; v.gira(0); va(p.k); if (p.techo) techo(p.techo);
       tx.innerHTML = `<b>${i + 1} de ${PASOS.length}.</b> ${p.txt}`;
       t = p.sol[0]; pon();
-      if (!await espera(QUIETO ? .3 : 1.3, id)) return;
+      if (!await espera(QUIETO ? .3 : .9, id)) return;
       v.gira(QUIETO ? 0 : p.gira || 0);
       if (!await espera(p.dur, id, k => { if (p.sol[1] !== p.sol[0]) { t = p.sol[0] + (p.sol[1] - p.sol[0]) * k; pon(); } })) return;
     }
