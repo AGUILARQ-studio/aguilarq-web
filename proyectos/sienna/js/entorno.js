@@ -246,7 +246,7 @@ export function entorno({R, S, cam, calidad}) {
     // material por material, con un respiro entre cada uno, para que la página siga respondiendo
     const ya = new Set(), L = []; S.traverse(o => { if (!o.material) return; const k = o.material.uuid + !!o.isInstancedMesh + !!(o.geometry && o.geometry.attributes.color); if (!ya.has(k)) { ya.add(k); L.push(o); } });
     const hasta = performance.now() + 15000;
-    for (const o of L) { const d = R.getRenderTarget(); R.setRenderTarget(dentro ? cubo : null); const q = R.compileAsync(o, cam, S); R.setRenderTarget(d); t.push(q); if (paralelo) await new Promise(k => setTimeout(k, 0)); else await q; if (performance.now() > hasta) break; }
+    for (const o of L) { const d = R.getRenderTarget(); R.setRenderTarget(dentro ? cubo : null); const q = R.compileAsync(o, cam, S); R.setRenderTarget(d); t.push(q); if (paralelo && !dentro) await new Promise(k => setTimeout(k, 0)); else await q; if (performance.now() > hasta) break; }
     if (!dentro && ao) ao.calienta(en);
     await Promise.race([Promise.all(t), new Promise(k => setTimeout(k, 15000))]);
   }

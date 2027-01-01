@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {entorno} from './entorno.js?v=5';
+import {entorno} from './entorno.js?v=6';
 import {sol, orto, GIRO} from './sol.js?v=1';
 
 const CENTRO = new THREE.Vector3(9.9, 0, -8.2), RADIO = 15.5;

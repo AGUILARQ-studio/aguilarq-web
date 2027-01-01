@@ -91,7 +91,7 @@ async function activa(fn) {
   if (fn) luego = fn; if (pedido) return; pedido = true; poster.classList.add('cargando');
   const error = () => { poster.classList.add('fallo'); $('#carga-txt').textContent = 'Este dispositivo no pudo mostrar el modelo 3D. Abajo están los renders y los planos.'; };
   try {
-    await new Promise(k => setTimeout(k, 60)); const {crea} = await import('./visor.js?v=3'); await new Promise(k => setTimeout(k, 30));
+    await new Promise(k => setTimeout(k, 60)); const {crea} = await import('./visor.js?v=4'); await new Promise(k => setTimeout(k, 30));
     real = crea(lienzo, {
       alProgreso: p => { $('#carga-bar').style.width = Math.round(p * 100) + '%'; if (p > .94) $('#carga-txt').textContent = 'Preparando luz y materiales'; },
       alCargar: err => { if (err) return error(); poster.classList.add('fuera'); lienzo.parentElement.classList.add('vivo'); setTimeout(() => { pista.style.opacity = 0; }, 9000); const f = luego; luego = null; f && f(); },
@@ -102,7 +102,7 @@ async function activa(fn) {
 }
 $('#abre3d').onclick = () => activa();
 // cuando el modelo está a la vista, se adelanta solo la descarga (sin procesar nada)
-if (!(navigator.connection && navigator.connection.saveData)) new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); for (const h of ['js/visor.js?v=3', 'js/entorno.js?v=3', '../raices/js/three/build/three.module.min.js', 'sienna.glb?v=2']) { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.append(l); } }, {threshold: .4}).observe(lienzo);
+if (!(navigator.connection && navigator.connection.saveData)) new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); for (const h of ['js/visor.js?v=4', 'js/entorno.js?v=4', '../raices/js/three/build/three.module.min.js', 'sienna.glb?v=2']) { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.append(l); } }, {threshold: .4}).observe(lienzo);
 
 {
   // sol
