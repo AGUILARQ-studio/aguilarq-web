@@ -1,5 +1,5 @@
 // Conecta el visor 3D con sus controles: vistas, techo, sol, espacios y ficha.
-import {crea, sol, orto} from './visor.js?v=5';
+import {sol, orto} from './sol.js?v=1';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const QUIETO = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -41,24 +41,43 @@ function lee(e) {
   const h = Math.floor(e.hora), m = Math.floor((e.hora - h) * 60);
   $('#sol-txt').innerHTML = `<b>${h}:${String(m).padStart(2, '0')} h</b> hora solar · sol a ${Math.round(e.alt)}° de altura · llega del ${RUMBO[Math.round(e.az / 45) % 8]}`;
 }
-try {
-  v = crea(lienzo, {
-    alProgreso: p => { $('#carga-bar').style.width = Math.round(p * 100) + '%'; },
-    alCargar: err => { if (err) { $('#carga-txt').textContent = 'No se pudo cargar el modelo 3D.'; return; } poster.classList.add('fuera'); },
-    alCambiar: lee
-  });
-} catch (e) { $('#carga-txt').textContent = 'Este dispositivo no puede mostrar el modelo 3D.'; }
+// El 3D no se toca hasta que alguien lo pide: así la página abre y se desliza fluida.
+// Mientras tanto, v guarda la hora y la fecha; al activarlo, pasa todo al visor real.
+const GIRA = matchMedia('(pointer:coarse)').matches ? 'Desliza de lado para girar. Con dos dedos, acercas.' : 'Arrastra para girar. Acerca con + y −, o con Ctrl y la rueda.';
+pista.textContent = GIRA;
+let real = null, pedido = false, luego = null;
+const E0 = {hora: 10.5, fecha: 'equ', techo: 'puesto', modo: 'orbita', listo: false};
+v = {
+  get estado() { return real ? real.estado : E0; },
+  hora(h) { if (real) return real.hora(h); E0.hora = h; const s = sol(h, E0.fecha); lee({...E0, alt: s.alt * 180 / Math.PI, az: s.az * 180 / Math.PI}); },
+  fecha(f) { if (real) real.fecha(f); else E0.fecha = f; }
+};
+for (const k of ['techo', 'vista', 'entra', 'pad', 'gira', 'zoom', 'pide']) v[k] = (...a) => real && real[k](...a);
+async function activa(fn) {
+  if (v.estado.listo) return fn && fn();
+  if (fn) luego = fn; if (pedido) return; pedido = true; poster.classList.add('cargando');
+  const error = () => { poster.classList.add('fallo'); $('#carga-txt').textContent = 'Este dispositivo no pudo mostrar el modelo 3D. Abajo están los renders y los planos.'; };
+  try {
+    await new Promise(k => setTimeout(k, 60)); const {crea} = await import('./visor.js?v=6'); await new Promise(k => setTimeout(k, 30));
+    real = crea(lienzo, {
+      alProgreso: p => { $('#carga-bar').style.width = Math.round(p * 100) + '%'; if (p > .94) $('#carga-txt').textContent = 'Preparando luz y materiales'; },
+      alCargar: err => { if (err) return error(); poster.classList.add('fuera'); lienzo.parentElement.classList.add('vivo'); const f = luego; luego = null; f && f(); },
+      alCambiar: lee
+    });
+    window.RAICES = real; real.fecha(E0.fecha); real.hora(E0.hora); real.carga('raices.glb?v=2', 3187316);
+  } catch (e) { console.error(e); error(); }
+}
+$('#abre3d').onclick = () => activa();
+// cuando el modelo está a la vista, se adelanta solo la descarga (sin procesar nada)
+if (!(navigator.connection && navigator.connection.saveData)) new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); for (const h of ['js/visor.js?v=6', 'js/entorno.js?v=5', 'js/three/build/three.module.min.js', 'raices.glb?v=2']) { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.append(l); } }, {threshold: .4}).observe(lienzo);
 
-if (v) {
-  let pedido = false;
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !pedido) { pedido = true; v.carga('raices.glb?v=2', 3187316); o.disconnect(); } }, {rootMargin: '700px'}).observe(lienzo);
-
+{
   // sol
   const r = $('#sol-r'), play = $('#sol-play'); let corre = false, t = +r.value / 1000, ult = 0;
   const pon = () => { const a = orto(v.estado.fecha); v.hora(a + .35 + (24 - 2 * a - .7) * t); r.value = Math.round(t * 1000); };
   const paso = n => { if (!corre) return; t += Math.min(.05, (n - ult) / 1000) / 20; ult = n; if (t > 1) t = 0; pon(); requestAnimationFrame(paso); };
   const para = () => { corre = false; play.textContent = 'Mover el sol'; };
-  play.onclick = () => { if (corre) return para(); corre = true; play.textContent = 'Pausa'; ult = performance.now(); requestAnimationFrame(paso); };
+  play.onclick = () => { if (!v.estado.listo) return activa(() => play.onclick()); if (corre) return para(); corre = true; play.textContent = 'Pausa'; ult = performance.now(); requestAnimationFrame(paso); };
   r.oninput = () => { para(); t = r.value / 1000; pon(); };
   $$('[data-fecha]').forEach(b => b.onclick = () => { v.fecha(b.dataset.fecha); marca('fecha', b.dataset.fecha); pon(); });
   pon();
@@ -66,8 +85,8 @@ if (v) {
   // vistas y techo
   const techo = x => { v.techo(x); marca('techo', x); };
   function va(k) {
-    if (!v.estado.listo) return;
-    const f = FICHAS[k]; ficha(k);
+    const f = FICHAS[k]; ficha(k); if (!v.estado.listo) return activa(() => va(k));
+   
     if (f.pos) {
       marca('vista', 'pie'); if (v.estado.techo !== 'puesto') techo('puesto');
       v.entra(f.pos, f.mira); pad.hidden = false; pista.textContent = 'Arrastra para mirar. Toca el piso para caminar ahí.';
@@ -76,11 +95,11 @@ if (v) {
       marca('vista', k === 'planta' ? 'planta' : 'exterior');
       if (k === 'planta' && v.estado.techo === 'puesto') techo('oculto');
       if (k === 'fachada' && v.estado.techo !== 'puesto') techo('puesto');
-      v.vista(vista); pad.hidden = true; pista.textContent = 'Arrastra para girar. Rueda o pellizco para acercar.';
+      v.vista(vista); pad.hidden = true; pista.textContent = GIRA;
     }
   }
   $$('[data-vista]').forEach(b => b.onclick = () => va({exterior: 'maqueta', planta: 'planta', pie: 'estancia'}[b.dataset.vista]));
-  $$('[data-techo]').forEach(b => b.onclick = () => techo(b.dataset.techo));
+  $$('[data-techo]').forEach(b => b.onclick = () => activa(() => techo(b.dataset.techo)));
   $$('#lugares button').forEach(b => b.onclick = () => va(b.dataset.l));
 
   // recorrido automático: una secuencia de vistas con el sol en movimiento; cualquier toque lo detiene
@@ -110,7 +129,7 @@ if (v) {
     }
     v.gira(0); va('maqueta'); techo('puesto'); turno++; bt.setAttribute('aria-pressed', 'false'); bt.textContent = 'Repetir recorrido'; tx.textContent = 'Ahora muévela tú: gira la maqueta, entra a un espacio o cambia la hora.';
   }
-  bt.onclick = () => bt.matches('[aria-pressed=true]') ? alto('Recorrido detenido. Sigue por tu cuenta o repítelo.') : v.estado.listo && recorre();
+  bt.onclick = () => bt.matches('[aria-pressed=true]') ? alto('Recorrido detenido. Sigue por tu cuenta o repítelo.') : activa(recorre);
   for (const e of ['pointerdown', 'wheel', 'keydown']) lienzo.addEventListener(e, () => alto('Recorrido detenido. Sigue por tu cuenta o repítelo.'), {passive: true});
   for (const s of ['[data-vista]', '[data-techo]', '#lugares button', '#sol-play', '#sol-r', '[data-fecha]', '[data-pad]']) $$(s).forEach(b => b.addEventListener('pointerdown', () => alto('Recorrido detenido. Sigue por tu cuenta o repítelo.')));
 
@@ -121,6 +140,10 @@ if (v) {
     b.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') on(e); }); b.addEventListener('keyup', off);
   });
   // botón de la portada: baja al modelo y arranca el recorrido en cuanto esté listo
-  $$('[data-tour]').forEach(b => b.addEventListener('click', () => { const i = setInterval(() => { if (!v.estado.listo) return; clearInterval(i); if (!bt.matches('[aria-pressed=true]')) recorre(); }, 200); }));
-  window.RAICES = v;
+const baja = fn => setTimeout(() => activa(fn), v.estado.listo ? 0 : 900); // espera a que termine el desplazamiento
+  $$('[data-tour]').forEach(b => b.addEventListener('click', () => baja(() => { if (!bt.matches('[aria-pressed=true]')) recorre(); })));
+  $$('.port .acc a[href="#modelo"]:not([data-tour])').forEach(b => b.addEventListener('click', () => baja()));
+  $$('[data-zoom]').forEach(b => b.onclick = () => v.zoom(b.dataset.zoom === 'mas' ? .75 : 1.33));
 }
+// las animaciones de una sección se pausan cuando no está a la vista
+{ const o = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('dormido', !e.isIntersecting))); $$('section,.port').forEach(s => o.observe(s)); }

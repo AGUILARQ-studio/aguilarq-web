@@ -4,22 +4,13 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {entorno} from './entorno.js?v=2';
+import {entorno} from './entorno.js?v=3';
+import {sol, orto, GIRO} from './sol.js?v=1';
 
-const LAT = 20.52 * Math.PI / 180, GIRO = 86 * Math.PI / 180; // el norte queda 4° a la derecha del "arriba" del plano
-const DECL = {jun: 23.44, equ: 0, dic: -23.44};
 const CENTRO = new THREE.Vector3(9.85, 0, -6.3), RADIO = 17.5;
 const CORTE = {pb: 3.12, pa: 6.38}, ALZA = {pa: 5.2, azotea: 10.6}, OJO = 1.55, PISO = {pb: .15, pa: 3.4};
 const smooth = (t, a, b) => { const u = Math.min(1, Math.max(0, (t - a) / (b - a))); return u * u * (3 - 2 * u); };
 
-export function sol(h, f) {
-  const D = DECL[f] * Math.PI / 180, H = (h - 12) * Math.PI / 12;
-  const sa = Math.sin(LAT) * Math.sin(D) + Math.cos(LAT) * Math.cos(D) * Math.cos(H);
-  const alt = Math.asin(sa);
-  const az = Math.atan2(-Math.cos(D) * Math.sin(H), Math.sin(D) * Math.cos(LAT) - Math.cos(D) * Math.sin(LAT) * Math.cos(H));
-  return {alt, az: (az + 2 * Math.PI) % (2 * Math.PI)};
-}
-export const orto = f => 12 - Math.acos(-Math.tan(LAT) * Math.tan(DECL[f] * Math.PI / 180)) * 12 / Math.PI;
 const dir = (az, alt) => new THREE.Vector3(Math.cos(alt) * Math.cos(az - GIRO), Math.sin(alt), Math.cos(alt) * Math.sin(az - GIRO));
 
 function rotulo(txt, {px = 44, color = '#121412', fondo = null, peso = 600} = {}) {
@@ -55,7 +46,7 @@ export function crea(lienzo, {alCargar = () => {}, alProgreso = () => {}, alCamb
   const R = new THREE.WebGLRenderer({canvas: lienzo, antialias: true, powerPreference: 'high-performance'});
   // Calidad según el equipo; se ajusta sola si va lento. ?calidad=alta o baja la fija.
   const TACTIL = matchMedia('(pointer:coarse)').matches, fija = new URLSearchParams(location.search).get('calidad');
-  const CAL = fija === 'baja' ? {ao: false, pasto: .2, sonda: 64, mapa: 2048, px: 1} : TACTIL && fija !== 'alta' ? {ao: true, pasto: .35, sonda: 64, mapa: 2048, px: 1.75} : {ao: true, pasto: 1, sonda: 128, mapa: 4096, px: 2};
+  const CAL = fija === 'baja' ? {ao: false, pasto: .2, sonda: 128, mapa: 2048, px: 1} : TACTIL && fija !== 'alta' ? {ao: true, pasto: .35, sonda: 128, mapa: 2048, px: 1.75} : {ao: true, pasto: 1, sonda: 256, mapa: 4096, px: 2};
   CAL.mapa = Math.min(CAL.mapa, R.capabilities.maxTextureSize);
   R.setPixelRatio(Math.min(devicePixelRatio || 1, CAL.px));
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.shadowMap.autoUpdate = false; R.localClippingEnabled = true;
@@ -113,7 +104,7 @@ export function crea(lienzo, {alCargar = () => {}, alProgreso = () => {}, alCamb
   const orig = new Map();
   let despiece = 0, despMeta = 0;
   // cortes por nivel: lo que queda arriba del plano no se dibuja, pero sigue dando sombra
-  const corte = {pb: new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e4), pa: new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e4)}, poche = {pb: {value: 0}, pa: {value: 0}};
+  const corte = {pb: {value: 1e4}, pa: {value: 1e4}}, poche = {pb: {value: 0}, pa: {value: 0}};
   const corteAO = new THREE.Plane(new THREE.Vector3(0, -1, 0), 1e4);
 
   // Los reflejos del cielo y la luz interior se rehacen cuando el sol se movió lo suficiente
@@ -160,9 +151,9 @@ export function crea(lienzo, {alCargar = () => {}, alProgreso = () => {}, alCamb
   function ponCortes() {
     const k = smooth(despiece, 0, 1), abierto = despiece > .002 || E.nivel === 'despiece', n = E.nivel;
     if (capas.pa) capas.pa.position.y = k * ALZA.pa; if (capas.azotea) capas.azotea.position.y = k * ALZA.azotea;
-    corte.pb.constant = n === 'baja' || abierto ? CORTE.pb : n === 'alta' ? CORTE.pa : 1e4;
-    corte.pa.constant = n === 'alta' || abierto ? CORTE.pa + k * ALZA.pa : 1e4;
-    poche.pb.value = corte.pb.constant < 100 ? 1 : 0; poche.pa.value = corte.pa.constant < 100 ? 1 : 0;
+    corte.pb.value = n === 'baja' || abierto ? CORTE.pb : n === 'alta' ? CORTE.pa : 1e4;
+    corte.pa.value = n === 'alta' || abierto ? CORTE.pa + k * ALZA.pa : 1e4;
+    poche.pb.value = corte.pb.value < 100 ? 1 : 0; poche.pa.value = corte.pa.value < 100 ? 1 : 0;
     corteAO.constant = abierto ? 1e4 : n === 'baja' ? CORTE.pb : n === 'alta' ? CORTE.pa : 1e4;
     if (ent.ao) { ent.ao.planos = corteAO.constant < 100 ? [corteAO] : []; ent.U.uAOk.value = CAL.ao && !abierto ? 1 : 0; }
   }
@@ -204,7 +195,9 @@ export function crea(lienzo, {alCargar = () => {}, alProgreso = () => {}, alCamb
   }
   const teclas = new Set(); let pad = {av: 0, gi: 0}, deriva = 0;
   const TEC = {KeyW: 'av', ArrowUp: 'av', KeyS: 're', ArrowDown: 're', KeyA: 'iz', KeyD: 'de', ArrowLeft: 'gi', ArrowRight: 'gd'};
-  lienzo.tabIndex = 0;
+  lienzo.tabIndex = 0; lienzo.style.touchAction = 'pan-y'; // en el teléfono, deslizar hacia arriba o abajo mueve la página; de lado gira el modelo
+  lienzo.parentElement.addEventListener('wheel', e => { if (!e.ctrlKey && !document.fullscreenElement && !lienzo.parentElement.classList.contains('amplio')) e.stopPropagation(); }, {capture: true, passive: true});
+  lienzo.addEventListener('pointercancel', () => { arr = null; });
   lienzo.addEventListener('keydown', e => { if (E.modo === 'pie' && TEC[e.code]) { teclas.add(TEC[e.code]); e.preventDefault(); pide(); } });
   lienzo.addEventListener('keyup', e => teclas.delete(TEC[e.code]));
   lienzo.addEventListener('blur', () => teclas.clear());
@@ -244,8 +237,7 @@ export function crea(lienzo, {alCargar = () => {}, alProgreso = () => {}, alCamb
         if (m.map) { m.map.anisotropy = 8; if (q.rel) { m.bumpMap = m.map; m.bumpScale = q.rel * 1.6; } }
         if (claro) { m.transparent = true; m.depthWrite = false; m.opacity = Math.min(m.opacity, q.vidrio ? .2 : .5); }
         if (nombre === 'AGUA') { m.color.set('#3fb6c8'); m.opacity = .72; m.roughness = .04; m.envMapIntensity = 1.5; }
-        if (corte[n]) { m.clippingPlanes = [corte[n]]; m.clipShadows = false; }
-        ent.relieve(m, {grano: q.grano, esc: q.esc, mancha: q.mancha, rug: q.var, vidrio: !!q.vidrio, poche: q.poche && poche[n] ? poche[n] : null});
+        ent.relieve(m, {grano: q.grano, esc: q.esc, mancha: q.mancha, rug: q.var, vidrio: !!q.vidrio, corte: corte[n] || null, poche: q.poche && poche[n] ? poche[n] : null});
         if (n === 'sitio') ent.exteriores.push(m);
         if (nombre === 'LUZ') { m.emissive = new THREE.Color('#ffc98a'); faroles.push(k => { m.emissiveIntensity = .4 + 5 * k; }); }
         m.userData.claro = claro;
@@ -256,7 +248,8 @@ export function crea(lienzo, {alCargar = () => {}, alProgreso = () => {}, alCamb
     // luz cálida de fachada al caer el sol: arbotantes entre las cortinas y lámparas de la terraza
     for (const [x, y, z, p, l] of [[7.4, 2.25, .55, 7, 4.5], [11.8, 2.25, .55, 7, 4.5], [15.9, 2.25, .55, 7, 4.5], [19.9, 2.25, .55, 7, 4.5], [1.6, 2.3, -1.5, 5, 4], [1.6, 2.3, -6.4, 5, 4]]) { const f = new THREE.PointLight('#ffb870', 0, l, 1.8); f.position.set(x, y, z); S.add(f); faroles.push(k => { f.intensity = E.modo === 'pie' ? 0 : p * k; }); }
     ponNivel(); ponSol(); luzAmbiente(true); alProgreso(.97);
-    await ent.calienta(); alProgreso(1); R.shadowMap.needsUpdate = true; ent.sonda(new THREE.Vector3(3.5, 4.95, -4)); ent.fuera();
+    ent.fuera(realceFuera()); await ent.sube(g.scene); await ent.calienta(); alProgreso(1);
+    setTimeout(() => ent.calienta(true), 400); // variantes para la luz interior, ya con la maqueta a la vista
     E.listo = true; sombra = true; expo = expoMeta; pide(); alCargar();
   }
   // El modelo es un .glb comprimido (meshopt); se descarga una sola vez y muestra su avance.
@@ -296,7 +289,7 @@ export function crea(lienzo, {alCargar = () => {}, alProgreso = () => {}, alCamb
   let seguidos = 0, antes = 0, lentos = 0, nivelCal = 0;
   function mide() {
     const n = performance.now(), d = n - antes; antes = n; if (fija || !E.listo || ++seguidos < 6) return;
-    lentos = d > 42 ? lentos + 1 : Math.max(0, lentos - .5); if (lentos < 14 || nivelCal > 2) return;
+    lentos = d > 34 ? lentos + 1 : Math.max(0, lentos - .5); if (lentos < 8 || nivelCal > 2) return;
     lentos = 0; seguidos = -20; nivelCal++;
     if (nivelCal === 1) { R.setPixelRatio(Math.min(R.getPixelRatio(), 1.25)); ent.pasto.count = Math.round(ent.pasto.count * .4); }
     else if (nivelCal === 2) { CAL.ao = false; ent.U.uAOk.value = 0; luz.shadow.map?.dispose(); luz.shadow.map = null; luz.shadow.mapSize.set(2048, 2048); sombra = true; }
@@ -306,7 +299,7 @@ export function crea(lienzo, {alCargar = () => {}, alProgreso = () => {}, alCamb
   function cuadro() {
     requestAnimationFrame(cuadro);
     const dt = Math.min(.05, reloj.getDelta()); if (!vivo) return;
-    talla();
+    talla(); if (!E.listo) return; // mientras se prepara no se dibuja: lo tapa la portada
     if (anim) {
       anim.t = Math.min(1, anim.t + dt / anim.dur); const k = smooth(anim.t, 0, 1);
       if (anim.camina) { pie.lerpVectors(anim.camina[0], anim.camina[1], k); }
@@ -347,6 +340,7 @@ export function crea(lienzo, {alCargar = () => {}, alProgreso = () => {}, alCamb
     fecha(f) { E.fecha = f; ponSol(); },
     nivel(n) { const c = n !== E.nivel; E.nivel = n; ponNivel(); if (c && !movio && E.listo && E.modo === 'orbita' && vistaAct === 'exterior') modo('orbita', 'exterior'); },
     vista(v) { modo('orbita', v); },
+    zoom(k) { if (E.modo !== 'orbita' || !orb.enabled) return; const o = orb.target.clone(), r = cam.position.clone().sub(o); r.setLength(Math.max(orb.minDistance, Math.min(orb.maxDistance, r.length() * k))); orb.enabled = false; vuela(o.clone().add(r).toArray(), o.toArray(), {dur: .3, fin: () => { orb.enabled = true; orb.update(); }}); },
     entra(pos, mira) { modo('pie', {pos, mira}); },
     pad(p) { pad = {...pad, ...p}; pide(); },
     gira(vel) { deriva = vel; orb.autoRotate = !!vel; orb.autoRotateSpeed = vel * 14; pide(); },

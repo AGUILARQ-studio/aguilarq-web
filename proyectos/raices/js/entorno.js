@@ -63,7 +63,8 @@ export function entorno({R, S, cam, calidad}) {
     }`});
   const domo = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), cieloMat(1)); domo.frustumCulled = false; domo.renderOrder = -10; S.add(domo);
   const Senv = new THREE.Scene(); { const m = new THREE.Mesh(domo.geometry, cieloMat(0)); m.frustumCulled = false; Senv.add(m); }
-  const pm = new THREE.PMREMGenerator(R); let envRT = null;
+  const pm = new THREE.PMREMGenerator(R), talE = pm._setSize; pm._setSize = function () { talE.call(this, calidad.sonda); }; // cielo y cuartos usan el mismo tamaño de reflejo: una sola versión de cada material
+  let envRT = null;
   S.fog = new THREE.FogExp2('#c5d4e4', .0024);
 
   // ---------- campo
@@ -213,7 +214,8 @@ export function entorno({R, S, cam, calidad}) {
       void main(){float z=ze(u),s=0.,w=0.;for(int i=-4;i<=4;i++){vec2 q=u+dirB*px*float(i);float k=exp(-float(i*i)/9.)*max(0.,1.-abs(ze(q)-z)/(.05+.012*z));s+=texture2D(tA,q).r*k;w+=k;}gl_FragColor=vec4(vec3(s/max(w,1e-4)),1.);}`});
     const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mA), sc = new THREE.Scene(), oc = new THREE.Camera(); q.frustumCulled = false; sc.add(q);
     const solo = new THREE.MeshBasicMaterial({side: THREE.DoubleSide}); solo.colorWrite = false;
-    return {talla(w, h) { const x = Math.max(2, w >> 1), y = Math.max(2, h >> 1); prof.setSize(x, y); a.setSize(x, y); b.setSize(x, y); base.px.value.set(1 / x, 1 / y); U.uRes.value.set(w, h); },
+    return {calienta(en) { for (const m of [mA, mB]) { q.material = m; en(a, sc, oc); } },
+      talla(w, h) { const x = Math.max(2, w >> 1), y = Math.max(2, h >> 1); prof.setSize(x, y); a.setSize(x, y); b.setSize(x, y); base.px.value.set(1 / x, 1 / y); U.uRes.value.set(w, h); },
       dibuja() { const m = cam.layers.mask, bg = S.background, au = R.shadowMap.needsUpdate, fo = S.fog; cam.layers.set(1); S.overrideMaterial = solo; S.fog = null; R.shadowMap.needsUpdate = false;
         R.setRenderTarget(prof); R.clear(); R.render(S, cam); S.overrideMaterial = null; S.fog = fo; cam.layers.mask = m;
         q.material = mA; R.setRenderTarget(a); R.render(sc, oc); q.material = mB; mB.uniforms.tA.value = a.texture; mB.uniforms.dirB.value.set(1, 0); R.setRenderTarget(b); R.render(sc, oc);
@@ -227,20 +229,30 @@ export function entorno({R, S, cam, calidad}) {
     const k = U.uAOk.value; U.uAOk.value = 0; domo.material.uniforms.uGris.value = .9; cc.position.copy(p); // la luz que entra se neutraliza, como el balance de blancos de una cámara
     let e = envRT.texture, inten = .5, prev = null, L = 0, n = 0;
     for (let i = 0; i < 3; i++) { S.environment = e; S.environmentIntensity = inten; cc.update(R, S); const t = pm.fromCubemap(cubo.texture); prev && prev.dispose(); prev = t; e = t.texture; inten = 1; }
-    for (let f = 0; f < 6; f++) { R.readRenderTargetPixels(cubo, 0, 0, calidad.sonda, calidad.sonda, buf, f); for (let i = 0; i < buf.length; i += 28) { const j = i - i % 4, l = .3 * THREE.DataUtils.fromHalfFloat(buf[j]) + .6 * THREE.DataUtils.fromHalfFloat(buf[j + 1]) + .1 * THREE.DataUtils.fromHalfFloat(buf[j + 2]); L += Math.log(Math.max(1e-3, Math.min(l, 3))); n++; } }
+    for (let f = 0; f < 6; f++) { R.readRenderTargetPixels(cubo, 0, 0, calidad.sonda, calidad.sonda, buf, f); for (let i = 0; i < buf.length; i += 112) { const j = i - i % 4, l = .3 * THREE.DataUtils.fromHalfFloat(buf[j]) + .6 * THREE.DataUtils.fromHalfFloat(buf[j + 1]) + .1 * THREE.DataUtils.fromHalfFloat(buf[j + 2]); L += Math.log(Math.max(1e-3, Math.min(l, 3))); n++; } }
     intRT && intRT.dispose(); intRT = prev; U.uAOk.value = k; domo.material.uniforms.uGris.value = 0; return Math.exp(L / n);
   }
 
   // compila todos los materiales antes de mostrar la maqueta, para que nada se congele al primer giro o al entrar
-  async function calienta() {
-    const t = [], kick = () => { for (const d of [null, cubo]) { R.setRenderTarget(d); t.push(R.compileAsync(S, cam)); } R.setRenderTarget(null); };
-    kick(); if (!intRT) intRT = pm.fromCubemap(cubo.texture); const e = S.environment; S.environment = intRT.texture; kick(); S.environment = e;
+  const paralelo = !!R.getContext().getExtension('KHR_parallel_shader_compile');
+  async function calienta(dentro) {
+    const t = [], en = (d, s, c) => { const o = R.getRenderTarget(); R.setRenderTarget(d); t.push(R.compileAsync(s, c)); R.setRenderTarget(o); };
+    // material por material, con un respiro entre cada uno, para que la página siga respondiendo
+    const ya = new Set(), L = []; S.traverse(o => { if (!o.material) return; const k = o.material.uuid + !!o.isInstancedMesh + !!(o.geometry && o.geometry.attributes.color); if (!ya.has(k)) { ya.add(k); L.push(o); } });
+    const hasta = performance.now() + 15000;
+    for (const o of L) { const d = R.getRenderTarget(); R.setRenderTarget(dentro ? cubo : null); const q = R.compileAsync(o, cam, S); R.setRenderTarget(d); t.push(q); if (paralelo) await new Promise(k => setTimeout(k, 0)); else await q; if (performance.now() > hasta) break; }
+    if (!dentro && ao) ao.calienta(en);
     await Promise.race([Promise.all(t), new Promise(k => setTimeout(k, 15000))]);
+  }
+  // sube las texturas de dos en dos, dejando respirar a la página
+  async function sube(g) {
+    const T = new Set(); g.traverse(o => { if (o.isMesh) for (const k of ['map', 'bumpMap']) o.material[k] && T.add(o.material[k]); }); let n = 0;
+    for (const x of T) { R.initTexture(x); if (++n % 2 === 0) await new Promise(k => setTimeout(k, 0)); }
   }
 
   const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = V3(0, 1, 0);
   return {
-    calienta,
+    calienta, sube,
     U, ao, relieve, nicho, sonda, exteriores, pasto: iP, alto,
     listo(f) { avisa = f; },
     // hora: colores del cielo, bruma, luz de árboles y sus sombras

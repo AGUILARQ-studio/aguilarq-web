@@ -21,7 +21,7 @@
       $('#sub-nav').style.setProperty('--av', h > 0 ? Math.min(1, y / h).toFixed(4) : 0);
       if (!QUIETO && y < innerHeight) port.style.setProperty('--sc', (y / innerHeight).toFixed(3));
       let act = -1; secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < innerHeight * .4) act = i; });
-      enl.forEach((a, i) => { if (i === act) { if (!a.hasAttribute('aria-current')) { a.setAttribute('aria-current', 'true'); a.scrollIntoView({block: 'nearest', inline: 'center', behavior: QUIETO ? 'auto' : 'smooth'}); } } else a.removeAttribute('aria-current'); }); };
+      enl.forEach((a, i) => { if (i === act) { if (!a.hasAttribute('aria-current')) { a.setAttribute('aria-current', 'true'); const c = a.closest('nav,div,ul'); c.scrollWidth > c.clientWidth && c.scrollTo({left: a.offsetLeft - (c.clientWidth - a.offsetWidth) / 2, behavior: QUIETO ? 'auto' : 'smooth'}); } } else a.removeAttribute('aria-current'); }); };
     addEventListener('scroll', () => { if (!tic) { tic = true; requestAnimationFrame(mide); } }, {passive: true}); mide();
   }
 

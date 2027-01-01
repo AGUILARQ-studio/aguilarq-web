@@ -20,7 +20,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Work+Sans:wght@400;500;600&display=swap">
-<link rel="preload" as="image" href="../../img/rz-dia.webp"><script type="importmap">{"imports":{"three":"./js/three/build/three.module.min.js","three/addons/":"./js/three/examples/jsm/"}}</script><link rel="stylesheet" href="css/raices.css?v=2"><style>/* Barra superior única (igual en todas las páginas) */
+<link rel="preload" as="image" href="../../img/rz-dia.webp"><script type="importmap">{"imports":{"three":"./js/three/build/three.module.min.js","three/addons/":"./js/three/examples/jsm/"}}</script><link rel="stylesheet" href="css/raices.css?v=3"><style>/* Barra superior única (igual en todas las páginas) */
 .nb{position:sticky;top:0;z-index:40;background:rgba(13,15,13,.95);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid #2B302B;padding-top:env(safe-area-inset-top,0px);font-family:"Work Sans",system-ui,sans-serif;color:#D8DBD4}
 .nb-in{max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,56px);height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box}
 .nb img{height:28px;width:auto;display:block}
@@ -50,11 +50,12 @@
   <div class="m-izq">
    <div class="visor" id="visor">
     <canvas aria-label="Modelo 3D de la casa. Arrastra para girar."></canvas>
-    <div class="poster" id="poster"><img src="img/maqueta.webp" alt="Maqueta 3D de la casa con el camino del sol"><p><span id="carga-txt">Cargando el modelo 3D</span><i><b id="carga-bar"></b></i></p></div>
+    <div class="poster" id="poster"><img src="img/maqueta.webp" alt="Maqueta 3D de la casa con el camino del sol"><button type="button" id="abre3d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5 20.5 7v10L12 21.5 3.5 17V7zM3.5 7 12 11.7 20.5 7M12 11.7v9.8"/></svg>Explorar en 3D</button><p><span id="carga-txt">Cargando el modelo 3D</span><i><b id="carga-bar"></b></i></p></div>
     <div class="v-top">
      <div class="seg" role="group" aria-label="Vista"><button type="button" data-vista="exterior" aria-pressed="true">Maqueta</button><button type="button" data-vista="planta" aria-pressed="false">Planta</button><button type="button" data-vista="pie" aria-pressed="false">Por dentro</button></div>
      <div class="seg" role="group" aria-label="Techo"><button type="button" data-techo="puesto" aria-pressed="true">Con techo</button><button type="button" data-techo="despiece" aria-pressed="false">Despiece</button><button type="button" data-techo="oculto" aria-pressed="false">Sin techo</button></div>
     </div>
+    <div class="zoom" role="group" aria-label="Acercamiento"><button type="button" data-zoom="mas" aria-label="Acercar">+</button><button type="button" data-zoom="menos" aria-label="Alejar">−</button></div>
     <div class="pad" id="pad" hidden aria-label="Caminar"><button type="button" data-pad="gi:1" aria-label="Girar a la izquierda">↶</button><button type="button" data-pad="av:1" aria-label="Avanzar">▲</button><button type="button" data-pad="gi:-1" aria-label="Girar a la derecha">↷</button><button type="button" data-pad="av:-1" aria-label="Retroceder">▼</button></div>
     <p class="pista" id="pista">Arrastra para girar. Rueda o pellizco para acercar.</p>
    </div>
@@ -234,6 +235,6 @@
   <small>© 2026 AGUILARQ Studio · Puebla, México · <a href="../../recursos/">Recursos</a> · <a href="../../aviso-de-privacidad.html">Aviso de privacidad</a></small>
 </div></footer>
 <script src="js/datos.js?v=1"></script><script src="js/diagramas.js?v=1"></script><script src="js/pagina.js?v=1"></script>
-<script type="module" src="js/modelo.js?v=5"></script>
+<script type="module" src="js/modelo.js?v=6"></script>
 <script src="../../menu.js?v=2"></script>
 </body></html>

@@ -1,5 +1,5 @@
 // Conecta el visor 3D con sus controles: vistas, niveles, sol, espacios, puntos sobre el modelo y recorrido guiado.
-import {crea, sol, orto} from './visor.js?v=2';
+import {sol, orto} from './sol.js?v=1';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const QUIETO = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -74,36 +74,55 @@ function ponPuntos(a) {
     q.b.hidden = false; q.b.style.transform = `translate(${(s.x * w).toFixed(1)}px,${(s.y * h).toFixed(1)}px)`;
   }
 }
-try {
-  v = crea(lienzo, {
-    alProgreso: p => { $('#carga-bar').style.width = Math.round(p * 100) + '%'; },
-    alCargar: err => { if (err) { $('#carga-txt').textContent = 'No se pudo cargar el modelo 3D.'; return; } poster.classList.add('fuera'); setTimeout(() => { pista.style.opacity = 0; }, 9000); },
-    alCambiar: lee, alDibujar: ponPuntos
-  });
-} catch (e) { $('#carga-txt').textContent = 'Este dispositivo no puede mostrar el modelo 3D.'; }
+// El 3D no se toca hasta que alguien lo pide: así la página abre y se desliza fluida.
+// Mientras tanto, v guarda la hora y la fecha; al activarlo, pasa todo al visor real.
+const GIRA = matchMedia('(pointer:coarse)').matches ? 'Desliza de lado para girar. Con dos dedos, acercas.' : 'Arrastra para girar. Acerca con + y −, o con Ctrl y la rueda.';
+pista.textContent = GIRA;
+let real = null, pedido = false, luego = null;
+const E0 = {hora: 10.5, fecha: 'equ', nivel: 'completo', modo: 'orbita', listo: false};
+v = {
+  get estado() { return real ? real.estado : E0; },
+  hora(h) { if (real) return real.hora(h); E0.hora = h; const s = sol(h, E0.fecha); lee({...E0, alt: s.alt * 180 / Math.PI, az: s.az * 180 / Math.PI}); },
+  fecha(f) { if (real) real.fecha(f); else E0.fecha = f; }
+};
+for (const k of ['nivel', 'vista', 'entra', 'pad', 'gira', 'zoom', 'pide']) v[k] = (...a) => real && real[k](...a);
+async function activa(fn) {
+  if (v.estado.listo) return fn && fn();
+  if (fn) luego = fn; if (pedido) return; pedido = true; poster.classList.add('cargando');
+  const error = () => { poster.classList.add('fallo'); $('#carga-txt').textContent = 'Este dispositivo no pudo mostrar el modelo 3D. Abajo están los renders y los planos.'; };
+  try {
+    await new Promise(k => setTimeout(k, 60)); const {crea} = await import('./visor.js?v=3'); await new Promise(k => setTimeout(k, 30));
+    real = crea(lienzo, {
+      alProgreso: p => { $('#carga-bar').style.width = Math.round(p * 100) + '%'; if (p > .94) $('#carga-txt').textContent = 'Preparando luz y materiales'; },
+      alCargar: err => { if (err) return error(); poster.classList.add('fuera'); lienzo.parentElement.classList.add('vivo'); setTimeout(() => { pista.style.opacity = 0; }, 9000); const f = luego; luego = null; f && f(); },
+      alCambiar: lee, alDibujar: ponPuntos
+    });
+    window.SIENNA_V = real; real.fecha(E0.fecha); real.hora(E0.hora); real.carga('sienna.glb?v=2', PESO, window.SIENNA_TROZOS, window.SIENNA_PLANO);
+  } catch (e) { console.error(e); error(); }
+}
+$('#abre3d').onclick = () => activa();
+// cuando el modelo está a la vista, se adelanta solo la descarga (sin procesar nada)
+if (!(navigator.connection && navigator.connection.saveData)) new IntersectionObserver((es, o) => { if (!es[0].isIntersecting) return; o.disconnect(); for (const h of ['js/visor.js?v=3', 'js/entorno.js?v=3', '../raices/js/three/build/three.module.min.js', 'sienna.glb?v=2']) { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = h; document.head.append(l); } }, {threshold: .4}).observe(lienzo);
 
-if (v) {
-  let pedido = false;
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !pedido) { pedido = true; v.carga('sienna.glb?v=2', PESO, window.SIENNA_TROZOS, window.SIENNA_PLANO); o.disconnect(); } }, {rootMargin: '700px'}).observe(lienzo);
-
+{
   // sol
   const r = $('#sol-r'), play = $('#sol-play'); let corre = false, t = +r.value / 1000, ult = 0;
   const ICO = {play: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>', pausa: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>'};
   const pon = () => { const a = orto(v.estado.fecha); v.hora(a + .35 + (24 - 2 * a - .7) * t); r.value = Math.round(t * 1000); };
   const paso = n => { if (!corre) return; t += Math.min(.05, (n - ult) / 1000) / 20; ult = n; if (t > 1) t = 0; pon(); requestAnimationFrame(paso); };
   const para = () => { corre = false; play.innerHTML = ICO.play; play.setAttribute('aria-label', 'Mover el sol'); };
-  play.onclick = () => { if (corre) return para(); corre = true; play.innerHTML = ICO.pausa; play.setAttribute('aria-label', 'Detener el sol'); ult = performance.now(); requestAnimationFrame(paso); };
+  play.onclick = () => { if (!v.estado.listo) return activa(() => play.onclick()); if (corre) return para(); corre = true; play.innerHTML = ICO.pausa; play.setAttribute('aria-label', 'Detener el sol'); ult = performance.now(); requestAnimationFrame(paso); };
   r.oninput = () => { para(); t = r.value / 1000; pon(); };
   $$('[data-fecha]').forEach(b => b.onclick = () => { v.fecha(b.dataset.fecha); marca('fecha', b.dataset.fecha); pon(); });
   pon();
 
   // vistas, niveles y espacios
   const nivel = x => { v.nivel(x); marca('nivel', x); };
-  const PISTA = {orb: 'Arrastra para girar. Rueda o pellizco para acercar.', pie: 'Arrastra para mirar. Toca el piso para caminar ahí.', niv: 'Toca un punto verde para entrar a ese espacio.'};
+  const PISTA = {orb: GIRA, pie: 'Arrastra para mirar. Toca el piso para caminar ahí.', niv: 'Toca un punto verde para entrar a ese espacio.'};
   const dice = s => { pista.textContent = s; pista.style.opacity = 1; };
   function va(k) {
-    if (!v.estado.listo) return;
-    const f = FICHAS[k]; ficha(k); cerca = !!f.vista;
+    const f = FICHAS[k]; ficha(k); if (!v.estado.listo) return activa(() => va(k));
+    cerca = !!f.vista;
     if (f.pos) {
       marca('vista', 'pie'); if (v.estado.nivel !== 'completo') nivel('completo');
       v.entra(f.pos, f.mira); pad.hidden = false; dice(PISTA.pie);
@@ -127,7 +146,7 @@ if (v) {
   // pantalla completa (con respaldo para los teléfonos que no la permiten en un elemento)
   const amp = $('#v-amplia');
   const fija = on => { visor.classList.toggle('amplio', on); document.documentElement.style.overflow = on ? 'hidden' : ''; amp.setAttribute('aria-pressed', on); v.pide(); };
-  amp.onclick = () => { if (document.fullscreenElement) return document.exitFullscreen(); if (visor.classList.contains('amplio')) return fija(false); visor.requestFullscreen ? visor.requestFullscreen().catch(() => fija(true)) : fija(true); };
+  amp.onclick = () => { activa(); if (document.fullscreenElement) return document.exitFullscreen(); if (visor.classList.contains('amplio')) return fija(false); visor.requestFullscreen ? visor.requestFullscreen().catch(() => fija(true)) : fija(true); };
   document.addEventListener('fullscreenchange', () => { amp.setAttribute('aria-pressed', !!document.fullscreenElement); v.pide(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && visor.classList.contains('amplio')) fija(false); });
 
@@ -164,7 +183,7 @@ if (v) {
     turno++; cierra(); t = .33; pon(); va('maqueta'); bt.setAttribute('aria-pressed', 'false'); btxt('Repetir recorrido'); tx.textContent = 'Ahora muévelo tú: gíralo, sepáralo por niveles o entra a un espacio.';
   }
   const PARO = 'Recorrido detenido. Sigue por tu cuenta o repítelo.';
-  bt.onclick = () => bt.matches('[aria-pressed=true]') ? alto(PARO) : v.estado.listo && recorre();
+  bt.onclick = () => bt.matches('[aria-pressed=true]') ? alto(PARO) : activa(recorre);
   for (const e of ['pointerdown', 'wheel', 'keydown']) lienzo.addEventListener(e, () => alto(PARO), {passive: true});
   for (const s of ['[data-vista]', '[data-nivel]', '#lugares button', '#sol-play', '#sol-r', '[data-fecha]', '[data-pad]', '#v-inicio']) $$(s).forEach(b => b.addEventListener('pointerdown', () => alto(PARO)));
 
@@ -175,6 +194,10 @@ if (v) {
     b.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') on(e); }); b.addEventListener('keyup', off);
   });
   // botón de la portada: baja al modelo y arranca el recorrido en cuanto esté listo
-  $$('[data-tour]').forEach(b => b.addEventListener('click', () => { const i = setInterval(() => { if (!v.estado.listo) return; clearInterval(i); if (!bt.matches('[aria-pressed=true]')) recorre(); }, 200); }));
-  window.SIENNA_V = v;
+const baja = fn => setTimeout(() => activa(fn), v.estado.listo ? 0 : 900); // espera a que termine el desplazamiento
+  $$('[data-tour]').forEach(b => b.addEventListener('click', () => baja(() => { if (!bt.matches('[aria-pressed=true]')) recorre(); })));
+  $$('.port .acc a[href="#modelo"]:not([data-tour])').forEach(b => b.addEventListener('click', () => baja()));
+  $$('[data-zoom]').forEach(b => b.onclick = () => v.zoom(b.dataset.zoom === 'mas' ? .75 : 1.33));
 }
+// las animaciones de una sección se pausan cuando no está a la vista
+{ const o = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('dormido', !e.isIntersecting))); $$('section,.port').forEach(s => o.observe(s)); }

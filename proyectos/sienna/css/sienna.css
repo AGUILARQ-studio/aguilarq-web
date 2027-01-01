@@ -201,3 +201,14 @@ dialog p{grid-column:1/-1;font-size:14px;text-align:center}
  dialog[open]{grid-template-columns:minmax(0,1fr);padding:56px 8px 70px}dialog img{grid-column:1}#lupa-a,#lupa-s{position:absolute;bottom:14px}#lupa-a{left:calc(50% - 56px)}#lupa-s{left:calc(50% + 10px)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+
+/* ---- 3D a petición, acercamiento y fluidez al deslizar */
+.nb,.sub-nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}.nb{background:#0E100E!important}.sub-nav{background:#151815!important}
+.poster{z-index:3}.poster p{display:none}.poster.cargando p,.poster.fallo p{display:grid}.poster.cargando #abre3d{display:none}.poster.fallo i{display:none}
+#abre3d{white-space:nowrap;position:absolute;left:50%;top:50%;translate:-50% -50%;display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:0 28px 0 22px;border:0;border-radius:999px;background:var(--verde);color:#0D0F0D;font-size:18px;font-weight:600;cursor:pointer;box-shadow:0 12px 40px #0007;transition:scale .25s,background .25s}
+#abre3d:hover{scale:1.05;background:#5BD159}#abre3d svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}
+.poster img{transition:filter .4s}.poster:not(.cargando):not(.fallo) img{filter:brightness(.82)}
+.zoom{position:absolute;right:14px;bottom:14px;display:none;gap:4px;z-index:2}.visor.vivo .zoom{display:grid}.zoom button{width:44px;min-height:44px;padding:0;background:#fffffff2;color:#121412;border-color:transparent;border-radius:12px;font-size:22px;line-height:1;font-weight:500;box-shadow:0 4px 18px #0002}
+.visor.guiado .zoom,.visor:has(.pad:not([hidden])) .zoom{display:none}
+.visor:fullscreen canvas,.visor.amplio canvas{touch-action:none!important}
+.visor{contain:layout paint}.dormido,.dormido *{animation-play-state:paused!important}
