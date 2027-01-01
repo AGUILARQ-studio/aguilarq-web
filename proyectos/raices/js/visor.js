@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
-import {entorno} from './entorno.js?v=3';
+import {entorno} from './entorno.js?v=4';
 
 const LAT = 16.93 * Math.PI / 180, GIRO = 12 * Math.PI / 180;
 const DECL = {jun: 23.44, equ: 0, dic: -23.44};
@@ -62,7 +62,7 @@ export function crea(lienzo, {alCargar = () => {}, alProgreso = () => {}, alCamb
   const R = new THREE.WebGLRenderer({canvas: lienzo, antialias: true, powerPreference: 'high-performance'});
   // Calidad según el equipo; se ajusta sola si va lento. ?calidad=alta o baja la fija.
   const TACTIL = matchMedia('(pointer:coarse)').matches, fija = new URLSearchParams(location.search).get('calidad');
-  const CAL = fija === 'baja' ? {ao: false, pasto: .2, sonda: 64, mapa: 2048, px: 1} : TACTIL && fija !== 'alta' ? {ao: true, pasto: .35, sonda: 64, mapa: 2048, px: 1.75} : {ao: true, pasto: 1, sonda: 128, mapa: 4096, px: 2};
+  const CAL = fija === 'baja' ? {ao: false, pasto: .2, sonda: 64, mapa: 2048, px: 1} : TACTIL && fija !== 'alta' ? {ao: true, pasto: .22, sonda: 64, mapa: 2048, px: 1.75} : {ao: true, pasto: .6, sonda: 128, mapa: 4096, px: 2};
   CAL.mapa = Math.min(CAL.mapa, R.capabilities.maxTextureSize);
   R.setPixelRatio(Math.min(devicePixelRatio || 1, CAL.px));
   R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFShadowMap; R.shadowMap.autoUpdate = false;
@@ -223,10 +223,14 @@ export function crea(lienzo, {alCargar = () => {}, alProgreso = () => {}, alCamb
   const car = new GLTFLoader(); car.setMeshoptDecoder(MeshoptDecoder);
   async function monta(g) {
     for (const c of [...g.scene.children]) capas[c.name] = c;
-    const aso = g.parser.associations, hechos = new Map(), ocultos = [];
+    const hechos = new Map(), ocultos = [];
     for (const n in capas) capas[n].traverse(o => {
       if (!o.isMesh) return;
-      const i = aso.get(o.material)?.materials, clave = (n === 'sitio' ? 's' : 'c') + i; let m = hechos.get(clave);
+      // el modelo viaja compacto: aquí se recuperan la escala de las texturas y las normales que no viajaron
+      const at = o.geometry.attributes, e = o.userData.uv;
+      if (e && at.uv) { const a = new Float32Array(at.uv.count * 2); for (let k = 0; k < at.uv.count; k++) { a[k * 2] = at.uv.getX(k) * e[2] + e[0]; a[k * 2 + 1] = at.uv.getY(k) * e[3] + e[1]; } o.geometry.setAttribute('uv', new THREE.BufferAttribute(a, 2)); delete o.userData.uv; }
+      if (!at.normal) o.geometry.computeVertexNormals();
+      const i = +o.material.name.slice(1), clave = (n === 'sitio' ? 's' : 'c') + i; let m = hechos.get(clave);
       if (n === 'sitio' && i === 11) { ocultos.push(o); return; } // el pasto plano se sustituye por el terreno nuevo
       if (!m) {
         m = o.material.clone(); hechos.set(clave, m); const q = PIEL[i] || {};

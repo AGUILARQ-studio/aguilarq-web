@@ -24,7 +24,7 @@ export function alto(x, z) {
 export function entorno({R, S, cam, calidad}) {
   const T = new THREE.TextureLoader();
   let avisa = () => {};
-  const tex = (f, {srgb = true, rep = true, mip = true} = {}) => { const t = T.load('entorno/' + f + '?v=2', () => avisa()); if (srgb) t.colorSpace = THREE.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; if (!mip) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; } t.anisotropy = 8; return t; };
+  const tex = (f, {srgb = true, rep = true, mip = true} = {}) => { const t = T.load('entorno/' + f + '?v=3', () => avisa()); if (srgb) t.colorSpace = THREE.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; if (!mip) { t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; } t.anisotropy = 8; return t; };
   // grano fino para aplanados: un ruido que se repite sin costura
   const N = 256, dat = new Uint16Array(N * N * 4), F16 = THREE.DataUtils.toHalfFloat;
   for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {

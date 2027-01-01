@@ -1,5 +1,5 @@
 // Conecta el visor 3D con sus controles: vistas, techo, sol, espacios y ficha.
-import {crea, sol, orto} from './visor.js?v=4';
+import {crea, sol, orto} from './visor.js?v=5';
 const $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
 const QUIETO = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
@@ -51,7 +51,7 @@ try {
 
 if (v) {
   let pedido = false;
-  new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !pedido) { pedido = true; v.carga('raices.glb?v=1', 6942112); o.disconnect(); } }, {rootMargin: '700px'}).observe(lienzo);
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting && !pedido) { pedido = true; v.carga('raices.glb?v=2', 3187316); o.disconnect(); } }, {rootMargin: '700px'}).observe(lienzo);
 
   // sol
   const r = $('#sol-r'), play = $('#sol-play'); let corre = false, t = +r.value / 1000, ult = 0;

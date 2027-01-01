@@ -1,6 +1,17 @@
 # Raíces: permisos solo para esta página interactiva.
 # 'wasm-unsafe-eval' deja descomprimir el modelo 3D; blob: permite leer sus texturas. Lo demás es igual al resto del sitio.
 AddType model/gltf-binary .glb
+# El modelo viaja comprimido y el navegador lo guarda un mes.
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE model/gltf-binary
+</IfModule>
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS model/gltf-binary
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType model/gltf-binary "access plus 1 month"
+</IfModule>
 <IfModule mod_headers.c>
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://gc.zgo.at; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.goatcounter.com; connect-src 'self' blob: https://*.goatcounter.com; object-src 'none'; frame-ancestors 'self'; base-uri 'self'; form-action 'self'"
 </IfModule>

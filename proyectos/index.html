@@ -58,6 +58,7 @@ a{color:inherit}
 .cat-hero h1{color:var(--hueso);font-size:clamp(48px,9vw,112px);margin:0;max-width:12ch}
 .cat-hero h1 em{font-family:var(--f-mano);font-style:normal;text-transform:none;color:var(--verde);font-size:.8em}
 .cat-hero p{max-width:52ch;font-size:clamp(16px,1.6vw,18px);margin:0}
+.cat-ints{display:flex;flex-wrap:wrap;gap:10px}
 .cat-int{justify-self:start;display:inline-flex;align-items:center;gap:10px;border:1px solid #3a403a;border-radius:999px;padding:10px 18px;font-size:15px;font-weight:600;color:var(--hueso);text-decoration:none;transition:border-color .2s}.cat-int:hover{border-color:var(--verde)}.cat-int i{width:8px;height:8px;border-radius:50%;background:var(--verde)}.cat-int span{color:var(--verde)}
 .cifras{display:flex;gap:clamp(22px,4vw,48px);margin-top:10px}
 .cifras b{display:block;font-family:var(--f-cond);font-weight:400;font-size:clamp(34px,4vw,48px);color:var(--hueso);line-height:1}
@@ -144,7 +145,7 @@ a{color:inherit}
   <p class="eyebrow">Catálogo AGUILARQ</p>
   <h1 class="cond">Proyectos <em>reales,</em> resueltos</h1>
   <p>Recorre cada proyecto como si lo visitaras: renders, cómo se resolvió, qué se entregó y cuánto tarda un proyecto así. Si te gusta uno, te ayudamos a hacer el tuyo.</p>
-  <a class="cat-int" href="raices/"><i></i>Nuevo: recorre Raíces en 3D <span>→</span></a>
+  <div class="cat-ints"><a class="cat-int" href="raices/"><i></i>Recorre Raíces en 3D <span>→</span></a><a class="cat-int" href="sienna/"><i></i>Recorre Sienna en 3D <span>→</span></a></div>
   <div class="cifras"><div><b>54</b><span>proyectos</span></div><div><b>12</b><span>estados</span></div><div><b>107</b><span>renders</span></div></div>
 </div></section>
 
@@ -159,13 +160,13 @@ a{color:inherit}
   <span class="ti-foto"><img src="../img/rz-3d-1.webp?v=2" alt="Modelo 3D de Raíces con el recorrido del sol"><img src="../img/rz-3d-2.webp?v=2" alt="" loading="lazy"><img src="../img/rz-3d-3.webp?v=2" alt="" loading="lazy"><span class="ti-et"><i></i>Interactivo en 3D</span></span>
   <span class="ti-txt"><span class="tj-lugar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Oaxaca · Proyecto arquitectónico</span><b class="cond">Raíces</b><span class="ti-g">Aquí no solo ves renders: recorres la casa. Gírala, quítale el techo, camina por dentro y mueve el sol a la hora que quieras.</span><span class="ti-l"><span>Maqueta 3D amueblada</span><span>Recorrido automático</span><span>Sol por hora y fecha</span><span>Planos y diagramas</span></span><span class="btn btn-verde">Entrar al recorrido <i>→</i></span></span>
 </a>
-<a class="tj rv" href="montealva/" data-tipo="arq" data-estado="Veracruz" style="--d:0.08s">
+<a class="tj tj-int rv" href="sienna/" data-tipo="ejecutivo" data-estado="Guanajuato">
+  <span class="ti-foto"><img src="../img/si-3d-1.webp?v=2" alt="Modelo 3D de Sienna con el recorrido del sol"><img src="../img/si-3d-2.webp?v=2" alt="" loading="lazy"><img src="../img/si-3d-3.webp?v=2" alt="" loading="lazy"><span class="ti-et"><i></i>Interactivo en 3D</span></span>
+  <span class="ti-txt"><span class="tj-lugar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Villagrán, Guanajuato · Proyecto ejecutivo</span><b class="cond">Sienna</b><span class="ti-g">Negocio abajo, casa arriba. Separa sus tres niveles, entra a los locales y a la casa, y mira cómo le da el sol a cada hora.</span><span class="ti-l"><span>Niveles que se separan</span><span>Recorrido automático</span><span>Sol por hora y fecha</span><span>Planos y cortes</span></span><span class="btn btn-verde">Entrar al recorrido <i>→</i></span></span>
+</a>
+<a class="tj rv" href="montealva/" data-tipo="arq" data-estado="Veracruz" style="--d:0.16s">
   <span class="tj-foto"><img src="../img/monte-terr-sm.webp" alt="Montealva, Proyecto arquitectónico" loading="lazy"><img class="dos" src="../img/monte-ext-sm.webp" alt="" loading="lazy"><span class="tj-tipo">Arquitectónico</span><span class="tj-n">5 renders</span></span>
   <span class="tj-txt"><span class="tj-lugar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Xoxocotla, Veracruz</span><b>Montealva</b><span class="tj-gancho">Una casa escalonada sobre la roca.</span><span class="tj-datos">4 niveles · Casa escalonada</span><span class="tj-ver">Ver proyecto <i>→</i></span></span>
-</a>
-<a class="tj rv" href="sienna/" data-tipo="ejecutivo" data-estado="Guanajuato" style="--d:0.16s">
-  <span class="tj-foto"><img src="../img/p-sie-1-sm.webp" alt="Sienna, Proyecto ejecutivo" loading="lazy"><img class="dos" src="../img/p-sie-2-sm.webp" alt="" loading="lazy"><span class="tj-tipo">Ejecutivo</span><span class="tj-n">7 renders</span></span>
-  <span class="tj-txt"><span class="tj-lugar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Villagrán, Guanajuato</span><b>Sienna</b><span class="tj-gancho">Negocio abajo, casa arriba.</span><span class="tj-datos">Uso mixto · Locales + vivienda</span><span class="tj-ver">Ver proyecto <i>→</i></span></span>
 </a>
 <a class="tj rv" href="tulum/" data-tipo="arq" data-estado="Quintana Roo" style="--d:0.0s">
   <span class="tj-foto"><img src="../img/q-tul-post-sm.webp" alt="Tulum, Proyecto arquitectónico" loading="lazy"><img class="dos" src="../img/q-tul-sala-sm.webp" alt="" loading="lazy"><span class="tj-tipo">Arquitectónico</span><span class="tj-n">6 renders</span></span>
